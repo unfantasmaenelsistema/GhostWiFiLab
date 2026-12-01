@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GhostWiFi Lab · analizador de capturas Wi-Fi y BLE</title>
+<meta name="description" content="Laboratorio de capturas sintéticas 802.11 y Bluetooth LE: filtros, disector, información experta y retos. Todo ficticio y local.">
+<link rel="icon" href="data:image/png;base64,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">
+<style>:root{--bg:#07110f;--fg:#e4f3ee;--mut:#8fb0a6;--acc:#2ee6a8;--lnk:#7cb7ff;--card:#0e1d19;--bd:#1f3a33;--ok:#3fb950;--warn:#f0b429;--bad:#f85149;--sel:#12352c;--mono:ui-monospace,Consolas,"Cascadia Mono",monospace}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6fbf9;--fg:#14231f;--mut:#4a6a60;--acc:#087a58;--lnk:#0969da;--card:#fff;--bd:#cfe3dc;--ok:#1a7f37;--warn:#9a6700;--bad:#cf222e;--sel:#dff3ec}}
+:root[data-theme="light"]{--bg:#f6fbf9;--fg:#14231f;--mut:#4a6a60;--acc:#087a58;--lnk:#0969da;--card:#fff;--bd:#cfe3dc;--ok:#1a7f37;--warn:#9a6700;--bad:#cf222e;--sel:#dff3ec}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--bd);background:var(--card);position:sticky;top:0;z-index:5}
+header.top img{width:38px;height:38px}header.top .n{font-weight:700;color:var(--acc);font-size:1.05rem}header.top .v{color:var(--mut);font-size:.78rem}
+nav.tabs{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:6px;padding:6px 12px}
+button:hover{border-color:var(--acc)}button.on{background:var(--acc);color:#04201a;border-color:var(--acc);font-weight:700}
+button.pri{background:var(--acc);color:#04201a;border:0;font-weight:700}
+main{max-width:1280px;margin:0 auto;padding:16px}
+h1{color:var(--acc);margin:.2em 0}h2{color:var(--acc);border-bottom:1px solid var(--bd);padding-bottom:.25em}
+a{color:var(--lnk)}code,.mono{font-family:var(--mono);font-size:.88em}code{background:var(--card);border:1px solid var(--bd);border-radius:4px;padding:0 5px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px 16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:1px 10px;font-size:.78rem;color:var(--mut);margin-right:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#flt{flex:1;min-width:240px;font-family:var(--mono);padding:8px 10px;border:2px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}
+#flt.ok{border-color:var(--ok)}#flt.err{border-color:var(--bad)}
+.msg{font-size:.85rem;color:var(--mut)}.msg.err{color:var(--bad)}
+.split{display:grid;grid-template-columns:1fr;gap:10px}
+.plist{border:1px solid var(--bd);border-radius:6px;max-height:300px;overflow:auto;background:var(--card)}
+table.p{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:.8rem}
+table.p th{position:sticky;top:0;background:var(--card);text-align:left;padding:4px 8px;border-bottom:1px solid var(--bd);color:var(--mut);white-space:nowrap}
+table.p td{padding:2px 8px;white-space:nowrap;max-width:420px;overflow:hidden;text-overflow:ellipsis}
+table.p tr{cursor:pointer}table.p tr:hover td{background:var(--sel)}table.p tr.sel td{background:var(--acc);color:#04201a}
+tr.k-beacon td{opacity:.75}tr.k-deauth td{color:var(--bad)}tr.k-eapol td{color:var(--warn)}tr.k-falso td{border-bottom:1px dotted var(--bad)}tr.k-probe td{color:var(--lnk)}
+.det{display:grid;grid-template-columns:1fr;gap:10px}
+.tree{border:1px solid var(--bd);border-radius:6px;padding:6px 8px;max-height:300px;overflow:auto;background:var(--card);font-family:var(--mono);font-size:.8rem}
+.tree ul{list-style:none;margin:0;padding-left:16px}.tree li{padding:1px 0}.tree .n{cursor:pointer}.tree .n:hover{background:var(--sel)}.tree .n.sel{background:var(--acc);color:#04201a}
+.tree details>summary{cursor:pointer}
+.hex{border:1px solid var(--bd);border-radius:6px;padding:6px 8px;max-height:300px;overflow:auto;background:var(--card);font-family:var(--mono);font-size:.78rem;white-space:pre}
+.hex b{background:var(--acc);color:#04201a;font-weight:400}
+@media(min-width:900px){.det{grid-template-columns:1fr 1fr}}
+.sev-nota{color:var(--lnk)}.sev-aviso{color:var(--warn)}.sev-alerta{color:var(--bad)}
+table.s{border-collapse:collapse;width:100%;font-size:.86rem}table.s th,table.s td{border:1px solid var(--bd);padding:5px 8px;text-align:left}table.s th{background:var(--card)}
+.reto{border:1px solid var(--bd);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--card)}.reto.ok{border-color:var(--ok)}
+.reto input[type=text]{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;font:inherit;min-width:220px}
+.reto select{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px}
+.pista{color:var(--mut);font-size:.88rem;margin:4px 0}
+.bandera{border:1px solid var(--ok);border-radius:8px;padding:8px 12px;margin:10px 0;background:var(--card)}
+.xp{height:10px;border-radius:6px;background:var(--bd);overflow:hidden}.xp i{display:block;height:100%;background:var(--acc)}
+footer{max-width:1280px;margin:30px auto;padding:0 16px;color:var(--mut);font-size:.8rem;border-top:1px solid var(--bd)}
+.warnbox{border-left:4px solid var(--warn);background:var(--card);padding:8px 12px;border-radius:4px;margin:10px 0}
+</style></head><body>
+<header class="top"><img alt="Ghost Academy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAplUlEQVR42u19d3hcxdX+OzP33u276r3YkrtcJPeCjR0MwQYXwDaQhGBCEj5IgHyQBPhIfra+kHwQSAglhN7BYAUw2DTbILngJuMu2ZYsWVZb9d2Vtt97Z35/aFdxBVNMbGff57l/aJ99VvfOeeecM++cMxeIIYYYYoghhhhiiCGGGGKIIYYYYoghhhhiiCGGGGKIIYYYYoghhhhiiCGGGGKIIYYYYoghhhhiiOEcBvsPfW5y3PWtQQhBCgoK2LBhw9j06dOxbt06EaPZvxc0QnQpcp1qIkjfkAxk+fLlJ0yoJUuWUCEEOZtnwnmHJQAt7jW89q8nJSCEgFEKVVVZSUkJFi5cKABAlmWuadrRhOFfYxwFALywZEkaT0ubJlssNs55+eLFi/dEPQMhRMQIcOZnO6IGNBqNGDp0aO7enTuzNCDfQFDkcNimc8GNEBCc69xgNAsQHKGEvnvZRVe+8/Sypzu+6hgSQoSYNk166MYb741TlFvNjCUyTUMoFNKpJL3sdrtv++Uvf+ldvnw5W7RokR4jwJl5DgpAlxUF/3XTTfmfrv7oam9P93xN14enJKeYsnNy0L9/HhxxcbBarTAaTeBCh9vlRmNjAyr27UVDfX1jekb2FeU7d24/XU8ghCAkLc38h1tueXmoy3Wlt7MT/n79dGngQGEymZhdkkggGNxIGZu3aNGirtLSUmnGjBlajADf3v0zABpjEiZNGjPhSHXtrQCu7J+XZxpVWISisWORk5MrMjOzeFx8nDAajdRisUCW5b4fqa+vF22trdorLz5veO/dFZ81tXVeoKrqlxJgyZIltLi4mP3X7373l1nh8K1D/vxnNWyxSN2SRBqysuCaMQPmadPUBJtNDnd371GF+PE111yze/ny5WzhwoX8bAgJ5Bx39xwAxo4dm32k6sBSs8Vyw9jx48n3Zl6MUYVFWnJyCrXb7cRmtxGj0QjG2PGztzdecI7a2lq9ct8+eusvb97U6Gy7IJK4iS/w+xBCSINycy/+6d13rxi4f7809MknCR0yhJgyM0EZQ/P+/agwGBBavFjPHDuW8e5un6aq/33lwoXPHJ0YTp8+nQFAWVmZ/l2TQjpHjS8B0IQQxnir+ad11QfuvXDGjLR5V1wphg4r0O12O01ITJTi4uIgSdIJBo8akBACzjkYYzAajaKysoJ0tnfsFkKwCwGy7ugk8jhwzgkhJGXKjBnXpjkciqtfPx4ym4mpuxtqcjKkzEzkzp6N+FWrcODee1n9ggV6yo9+ZEmMj3961YoVRYtKSm4t+Vc+oEXv6eiEMkaAk0MGoE6ePHlwSoL95cGDB4+//ic3Ytz4CZqiKFJqaipLSU2NDmaf0aMGP94DUErR2tKCjvZ27N29CxazRQv5/Po6TWNfZIxZs2YpAAZTxsYzVRWBjAx0jB2L7PXroaelgXV3I2w2Qx4/HiMUBcnLlrHde/eK4K9/reePGHHzT1tacu7dtevqtrY2xx/vf/CSYNCHkqeffi9n+PCu73LFQM+9RI+oaQmOKw9W7C2bf8VV4x96+BFtzNhxwma3S0OHDUNqWhrQ655Pafio8QkhCIVCOHjwIEKhEBs7fgJXDPJNA3Iz7zcYDHrE+ORkYXPz5s1mAIOdTmcqJ4SwcJi0zpmDAGMQTid4KASEw5Di44HRo5E2ZQqm1tQQctttUsVHH2r2zMzLXB2dm+//4/9u6T689wXqdr4w77ofrRBCWHuXFd+NdsDOIeNDCIG/PXT/nXa7/dnf3vM/toWLrtVVTZXy8vJIbr9+YIz1GfZURj/e/fv9fvh9PmiaTvIHDCCjCovY9q3bLiC6Ntzj9b1bXFysRybKMTMyFAqlyLJ8scFg+N6gQYNIotVKAomJoAAcGzYAcXGQHA6wpCTISUmAwwEaF4es9nZ4V66k1Zzz9AsvTCvIz3dMM3VonnaneqRbz6s9XOPcvGXr1rKyMunIkSM8RoCIXCuEQE566utZWZl3/OFP94tRhUXC5/OxUYWFSEhM/ELDHz3jCSEIBAJwuVxwNjvR1taGjo521NcfgaLIyM7OwbTpM7S9e3aP+PUdvxpd/vnOfz7xxBP6STxBNiFkSnx8fGFjYyMbPnIkTAC8w4bBsncvDFVVQGIiJIcDUkoKpJQUULsd3GpFajAIunYtqWhx8vwrrxTIHMES/K1oO1ILry3TfaBiz9t1dXXfSS7AzgW3L4RATmbaW5kZmQv/9Oe/qMnJKSwUCtExY8fCYrH0GffLDO/1etHW1oaaQ4dQXr4NH65aiTdefxXvr1yJIUOHIjs7B36/n5jNZjbjopnqgcp9Qx66/4ECbyDwdnFx8TH3JctylqZphXFxcf1kWbbV1NSI0UVFhBoM8BcUwLF6NeDxgEZmvpSWBiktDdRmg2YyIUHTYNmwgew+cICkXD4Hw8ZNE3tq6olP0/9QsXffwbKyMvpdeICzfRkoEUK0OIvpb0OGDrn9j/c/qJpMJjkcDmPs2LEwf4nxowgEAujs6ERV1UGsX1eGDevKUHPoEDweN+Lj4/HYP55Gv3790NbWBkmSoOs6DAYDVFVV773rN3JjU+OTja0dN2uqKh0lLw8AcIMsyxeOGzeuiFJqTk9PF9ddey0JmEyIKytD9gMPgA0YANOECTAVFkIZOBBEUaAePgz/7t3g5eVo27kTn48bh0GPPMqT7Db4Xa6fT5w69bnvSjBiZ7vx05IS7krPSP/d//35L6rVZpP9Ph9GFRbCbref0vjRz7muo6OzEwf278ey11/B3x/5G9au+QgdHR2QZRlGoxFWmx2EEJjMJmRkZkLTNAghoGsaTCYTGzN2nLqu9JMJKYnxzraOrvLIyokD0Cilcbqup3d2duqDBw9O6unpkdo6OzF60CB4Bw0C0TSY168HB0BNJjC7HUp2NqSsLFCjETpjMAGILy9HxY4dsF96KeLj4+f9cNGizmnTp28pLS2VXnrpJf4fR4CFCxeyyspKfUJR0VWqGnq6+A9/0jIzMyW3200GDR6MtLS0LzV+MBhEY2MjPv3kE/z5/j/hg1UrEQoGYbFYIcty3/cCAT+2bd2C9WVl6OrqwtBhw2Cz2RAOh6GqKhKTkmh2Ti5/f9XK6eMmTlpZV1fXHvGcISGEl1JqDYfD8V1dXbywsDC5paWFdHu9GJ6fD09REZSmJihbt4JTCqoooBYL5H79oOTkgDAGnVIYAcRv3072fP45zBdfLOw222WLrrrKM+OiizadaRKcjQSglZWV4o477sj+bEPZ+7fcertx0uTJpLOzkyanpGDw4MFfavzu7m4crj2MN15/FX958H60trTAZrOBUgrO+QmCkNlsBuccu3Z8ji2bNyG3X3/0798f4XAYwWCQDB48RAQDQdPqjz4cENb5K0KIqArZI4TwUErj/X6/o6enB+PHj49vbGgAo4QM6NcfrvHjYaisBNuxAzpjIIyBKgqUvDwoubkgnEMDYBACcdu3k71798J00UXcajLNWrBggWvmzJmbzyQJzkYCMEoZr9yz85lLL5099vobbtS7urqYJEkYPmIEFEXBUarZCcZ3uVw4XFuL5555Cs8/8xRkRYHBaATX9S/a0AEAWCwWeDxufPrJWsQnJGD4iJEIhUIIh8N05KhCfXv51ryeLvfekKZVRsZOB9AthGgDYHa73cZgIJDc0Nph/rS0VAzO60/6DxwI96RJMO3YAbJrF7gk9d47pZCzsiClpYFwDl0IGDmHrbycVNbVEfP06dxE6ewrrryy9dJLL912pkhwthGAAdAzUhNnpaWk/enue3+vA0JSw2Fk5eSc0vVHP/N4PDhcexgvPv8sXnv5Rdgdjl7Nnp/euHHOIcsyKKVYX1YKm82GwtFj4PN5YbXakZSczDZt2jD1hht/9sq2bdv80X8PoHX7mjV7Pt6w4c7a2trc0QkEPf4gKd1SjomjC5HWPw89U6ZALi/vJQFjIJwDnIMlJ4PFx4P0atswqyqMW7aQqu5uYpk0iUuqOueqBQtqZ82ateupp56SV61axc9LAgghSHFxsWhsbEx88blnVl53/U/shaNHw9vTQwwGA4YOHdqn6x9PAEIIAn4/Dh+uw7sr3sazTz0Jh8MBzsVXXkpHyWQwGLBp40akpKZi+IiRcLu7yMBBg7Wa6mrHhyvf8wfCaukwQGkHNEYJVn5atpSEA1feNT1P3DQ5j47LTcTKz6uxfd9+FOTnieT+/cG//32CigpgyxZwIQAhQHQdzG4Htdn6SGALBIANG8hhq5VYCgqECATmz50/f+8NN9xQ8W17grOGAMXFxRIA/s7yZT/o3z/vup/ffIse8PuZruvIyMxESkrKKWe/EAKHa2ux4/PP8dAD/wdFUSLf+/o6CiEEkixh6+ZNGDFyFNIzM6HrOpKSklBW+knBpClTn9tSU+O98+KLLftc7pf62djNd0/N1kel21lrTwgpFhmUEmyo7RBpaanE63IRU0ICjNdeK4jLRfjHH0OEwxCUgnAOajKBmEwgAFQA8R4PfKWlpG3YMGFMSyPQtPlz5s7dPH/+/JolS5ZI69at4+dbCBCPPPKI4eMPP3jmxp/flDpw0CAEAwHKGMOgQYNOGvujhGhqbERTUyMefuhBtDQ3w2AwQoiTjw+lNLqV++WDwxhUNYyKigrMuGgmuK6TrKxsfvDAfuvaNZ/s+uk112jLNm1eMynb/r27LsjWEy0K6wnpkCiBxSDxHY1useWQkyYkxHfJiqK1NTcruqqSuB/8ALLFIvS33iLC5QIUBeAcRFFAZBlECGiUIrGlBW3bthHvBRcISZJkruvzL7vssrV33nln4/Lly1lJSYk4XwjAAPBPPvlkWMHQIcU33PgzqKpKOeew2+3Izc09tesPBNDQ0IDVH36Id995G3a7HZzrJzWmEAJ+vx+qGj6mIOSLwoGiGNHS0gxN1TB5ygXQOSeKImPn9m1j61pafzEzx5Jz26RMnQvCghqHTAmsisRf/LyJrjjkJQlxjnWf79j5ydatW6tq6+oamxoamK+9PS5+3jxqGj0aWLtW8MpKAoOht26RUhDGACEgGEP8gQNo6Owk+vjxnIZCJs753EtnzVq1ePHi9m+DBGcLASihVBgketdVCxZMmjBpsu73+ykXAtnZ2XA4HCe4/+jf9fX1cDY344nHHkUg4Ael9KSz3uNxw2AwYNjwEcjIyEJ7e9uXKoi9/4fDaDTi4MEDKBo9BklJSSQhPoGUrt8QV2QMm+YNSOTMwJjKBQyMQmJEe7Lcyd6v7XZeMn3q7XUNjX8PBoMVjLFtbrd7R11dXeXO3bvbavfsMQYHDEiIX7yYSR0dAmvWEKgqhKL0yrORzSqFEEjbt6MpO5uI9HSdappd4/zSyZMn//Pmm2/uXrJkCf0mpef0bEj+AOj33H13ZmZG+s/HjZ+IgN/PCCFghMBht58yRgeDQXh7evD59nIcPlwLo9F4gmvvNb4HV1/7Q3z8SRnWfFqGkndWwGyxQOf6aZGAUopQKIS3St6EEAKOuDgUjhnLVTUsfCFOewIaLAqDzrn24GdN0rqm4L6brrnikmXL//lCU1NTjaqqFaqq7k9OTt6RkpLyvs/ne3T95s1LH7jrrpcef+ml5t3XX0/af/970V1djeDatQg1NIB7vWAGA0RaGrKTkpD85psI+v3MHwzqAAZYrdb3Vq1aFV9WVvaNys7/7R6gsrKSVVZWis625hlpaenXX3nVQq5pGhVCwGA0ol///n1x+/jZ3+J0orOzE6+/+jKaGhuhKMoxBGCMwe1249d33YP7H3wISUlJ4JzDYDCgrLQUNdXVkXxBfGEyCACKoqCxoQFFo8cgMzMTgWCIlJWVkZHJNliNDDqFdl9ZvbTfrX7w+59du+B//vxo7ZgxY2Sn06lH9ALu9/u5z+dTAfgTExNbvX5/TdX+/a6mgwdT46dNSzHPny/ounVErqyEsFp7l4q6DkgSTDU1aIiLg96/P6WqqjpbWrL//ve/t5SXl29atWqV7HQ6+TlLAEIob+/omjZn9uzLJ025gAf8fiqEgNVqRUZGxsmNIgTqGxrQUF+PZa++csJMZozB4/Hg+7Nm42+PPQ49IgRFS8CcTifWrlkNq9UCfgqdQAgBTdcRCARgNpvR3d0Ns9mC8RMmQVFkrC4twzAzhAqiP/x5q9Qcosvbm5uuWFW2ybtwIdjatc7jN3N49AoEAjoAv9lsdh5pbHQd3rs3MSE/P8N8zTWE7tsnjNu2Ea4oEJF7NodC6OrogHfSJHS0tNDXXn9dl2V5Sl5e3sby8vK6iHwuzsWKIAEANoNycf+8fKJrGhFCQJIkVFdXQVXVk+/whULQVBWHa2vgdrtPKPjknENRFNxz7+/7ZjiltC9HmH/lVUhITMRRDSHHEEzXddjsdrz3wUe4atHVcLtdsFgs2LG9HJ2dHUhKTERSShq2tnjI0/s6pCYf/2vjkbprNC7okiVLaEkJTiU98siOYhCA1+/3O81mc1l1Xd3LzzzyyKYt5eV6w+9+RxouvhjhvXuBAwcg3G4IgwFZLhd66uvx0quvkp7ubqppmiMYDL6Tk5MzrKSkRP869qRnQRePEILDardaM7OyoGkaKKXQNA0V+/adspK3x+OBqmnYX1kJrh8byyml8Hm9mDBxEkaMHAkhRN/vUEqh6zpyc3OxYNHVcLm6TlgRMMbg83oxZepUjB49Bo8+/gQGDxkKTdPQ2urEoaoq2O0ODMjP52vr3WpQtvy2vbnpThIRH4qLi7/MHfNIWAgB8EVI8FlTS8sbrzz//LZ95eXC+dOfin133IHG9HT4u7pAPR6odjteeO01NBw5Ap1z2tPTo3d0dCQVFBS8JoQwnKKE7awmAPlfQjgAU0J8QkFScgpUVSWMMYRCQbi6Ok6a1aN31KCGw2htcYJJ7Jg4TilFOBzGqKKiPm9w/AznnOM3d92D3H794fV6e1XGo+oEZUXBLb+4DbquQ5ZlXH3tDxEMBqGpGg4dqoasyHpGVia1Wyzv19TUPMiFkCIGOF03fDwJ2oxG446mlpaP3n777SpnZSUJjB0r9tx+Oz677TZ8euON+A2lONLQ0Etwnw/t7e3Izc3Fdddd1xmpkv7K6tfZUhSaYLfbkw0GAzRNI70GEuj29PTF7uMRDoehaRpcXV2glJ00rvTr3/+UWT0ApKSk4KlnnwdjErxeLyhjfaN3/0N/wajCwr7dw4KCgl5PQYCqqoNQVRVxcfHo8fYYtHvvpV/R+EeTQI2Eg55gMOhUFGXnvoqKsg8+/rjFXV9PzJwLkpmJd5qbsbOmBixy75qmISEhAbfffruWmpr6OumdSORcCwHR2udEk9lkiLppIQRkSUJrWyu8PT0n1PQDgKaqCIVC8HR7+kSe42e52Ww5qYB0dCiYNHkK3nzrHWRmZUMIgW63G9f+8Drc8JOf9oUjQggo693FY4yhq7MTwUCAmIwm2Oz2bLF0KSKzmXzNHCgMwAugIxwOVzLG1paWln66YdMmbzAcJibGhKepqbc4MrKlnZmZKa6//nq6Z8+ewF//+tfdAMTSpUvPPQJE7jhBkmRKGeMQggghICsKXK4utLS0nJQAQgiEQyGEQsGThgkhONpb2/r2Ck4l9YbDYUy54AIsvvFGuN1uyIqC1tYWHNX9A845WpzNCIdDYExCMBiApmmCSQxqWPXLssK/hYYOHYAPQIskSTsAlJWVle2uqqoShFIkp6ZCRGZ+Xl4eXnjhBTJ16lTIsmybPn36iscff3xCcXGxtmTJEulcDAHS0ZTQdR1WqxVC5/zQoeqTEoAQAp3zyI4fTtLwwVBVdeALK4UB9O0wbt28BYwxmEwmbNu6FV1dXWCM9c5+SvHuinfAmHRMThEMBqGq4aCua99WfSXvrTgPdZrN5h2dnZ0bNmzY0NDS0kJSU1MFAJjNZixduhTjx4/HiBEjyJw5c3htbW3Wxo0b19x3332XRUhAzxUCRM3aqKpqiOs6EUIIo9GIxsZGcfjwYXqo+uQEoJSCMdYXE49fAprNZmz+7DP4/f5Tbv5wzkEANDc3Y+vmTbCYzZAkCW2tLbjrN3ciEAiCMYZXXnoRn65dA4fDAVVVYTFbYLFYhbOpCbKs7Ip4oG9KAALAELmI3+/vYIyV79q1a8vOnTv9lFJiMplEfn6+aGxsxKZNm5CcnIzRo0dTn8/H33jjDZvP53v3F7/4xQ3FxcX8dEnwbydAZNSc/oDfr+s66TUuE889/SRpc3lWbNywXut118feqiRLMJstiIuLPyFRFELAZDKiquog3nj9NdDeQyFO+I6u6yCU4pGH/4KO9jbIigJN0+BwOLDi7bdw6cwZmDP7Uvz2zv+GwWDoSz5HjCoEY5Ts2LEdXe7utbquf5ttb0kAsgFkCSFMQoiO/fv3t3R1dSE1NVV4vV6ycuVKtLa24oknnsDFF1+MW2+9lS5btozHx8cTWZafv+WWWxYVFxfzhQsXsnNhLwDx8YC3uyfo9XqRmJSkr13zESkr/bQsKyvrB9u3batvbGwEIZQfvZwzGo2wWMzIHzgQ4VDohDxA13t3Ev/4h2Ls27cXiqKAcw5d13sNTwhkWcZb/yzBC88+g/iEhD5RiHMOm9WKqoMHsHXzJvR2FksIh1XY7XbMvnyOqKyooIeqD/mvuPzyXUcfSvENBTF/JBmkAJIBZAGwHTlyxOXxeMRll11GU1NTe7Zu3YoPPvgAu3btwtq1a/HOO+9gwYIFtKioiHs8HjQ0NHScUzmAx0M9LperIxQMiva2Nv7Cs8/C7rD/obnZGWjr6NryzlslEbvwvniekJAIALjk+7OOqfI9mliSJCHg9+Oaq67AB6tW/itsMAafz4fHHvkbbr35JphMphNCBOccJpMJVqs1EnIIenq68YMf/RiDhwzR/7n8DeL3+5b/c9WqhoikLr6lHKALQC2A/ZzzagCtHo+nvaamxm0ymbzV1dVbATS//fbbcLvd4vbbb8eFF16Inp4e3el0SqtXr35+5cqVnwIgEXXwrG8MoYwxHmcxvn/r7f89e8f2cuzes+ulxtbOxZqqktzMzO+lpCStWffZZmE0GmnUyIQQ7Nm9G8FgEK++9CJefvF5JCUnQ9f1k4hCIYTDKsaMG48BAwYiHA5h757d2F9ZCUe0bvALVgq6rqG7uxsLr/4B7vjNb/na1avJH/+wpGXcqDFj31u71hkZR34GuqCTABQCuFyW5RyDwbDR6/WmUEqLAAzknGdNmzZNzJ07lzPG2MMPP7yxvr5+sRCi9nS7i8nZUgiamZY2W6LiHYCueezJpxbNnTs3eCFA1xGiESGe/utDD/7sV3f+WtM0TYpm7j6vF9u3b4fJZMKTTzyOFW/9E1abDbIsH1P+HV0J+Hw+qOEwQAiMRiNMJhN0nZ8weaOZP+ccXq8XZrMZP/rxYvzwx9eL6oMH9bt/c6fk6fFc4mzrWvM1D5X6Kh46FcCkyBKxnDE2Qdf1eYSQPEppvq7recOGDUNPT8/OhoaGX6Wnp293Op3+c641jBCCMcOH55Xv2dNICAkfde4PHzl0aKHb3Vn+wepPRMHw4UzXdRIVjZqbm3Fg/37Y7XZ8+MEqvPbyS2hvb4fRaITBYDhmdkeJIACIyBKSkH8JRVGJWFVVBINBGAwGjJ8wEYuu/SHGjh0r9u3bqxX/7l65pbX1r+3u7js55xK+4BCJbwkKABMAHyFEE0LERQgxixAygBCSZ7FYwrqu/9ZisWxsb2/3fZVwdLb2Bh4tqjBKqW420P8aMnjYP97/aLWWkprKdF0nUZWuxelEVVUVjCYTOjs6sPqjD7Fx/To0NjZAVcOglEKSZDDGjkkWoyKRpqnQNB1CcCiygtT0dBSNHoMLL5yBkYWFMJpM/JPVH+MfTzxOuzo7Hm1z9dweMb7+XZ7mcRRsAMYBmAnAoCjKJ+Fw+DMA3V/1fshZeO7PyTR1yiSJK0L/04RJk+55+71Venx8POWck6hBA4EAamtq4Onuhiz1avs1h6pRWbEPDQ0NaGpshNvlgqqG+4QcyhiMBgPiE5KQlZWJjMxMDB4yDP3z8pCcnAxFMYimpka+7LVX2OqPPhSpaen/b8/+g/ep4fDX1f6/TVjQ26BqAHAokjyef4dEtba2WmVZZgkJCZ5IXL5v1iUz73373ZWawWCQjq/c8ft8aGlpgcfj6UsIORcIh0Pw+3wIhoK9y0AQSLLcl+krihJZIUjgnMPpbMaGdWVY+e47cLncu8ZPmPTfb733XhmEYJGYL86S/Il8kzB0VhOgtLRUGjVqVCZjzOjz+brcbrc0dOjQdErIL65dtOAnryx7kwOgfbH9uKWgt6cHHo8HPd4e+Lw+aJrW5+qPDwMA4Pf7UF/fgO3btordOz9HdXVVu0Ex3OLsdK+M5CXRdjCcT4cmn7Vobm5ONpvNNkJIiqqq9pDfnxOflBRnMpmWE0Ie+/Udv5r74F8e1jVNY8efBnYy/T8cDiMQCMDr9cLv9yMYDMLv8yEUCkENh3Hw4AG0d3QiIz1d1zWNPfCn+7YcaWmbFGktO++Mf1afD1BVVWVwOBwJwWDQEggE0pKSksyO+Pj2dWvX7ps8c+a8FIdtzuZ1pQ5bXAKZMHEi0XW9L8HrM74QfX46upVrNBpht9uRmJiI1NRUZGRkIDEpCUII2O0ODB8+HPn5+cLr9dJVK1c4L519+fOVlZU4g0u9GE6Gurq69Lq6umFCiClCiGHvvfHGOGtcwj1Wm616Qn6m+J8Lh4nfzxgmkuLsYsP69UIIITRNE18Gzvkx19GoO3xYrFm9WpRv26Y998zTIsFq+iDiJOn5Os7S2XgmUH19vZKdna0DaP3f/3eP48+PPnUtE9r143ISsy8fkogchertrhC1GGRyWW4cbrr5ZmzauBG2Lzg15Phk8WR1hrn9+qGrqwtCCNHV1YlAMNgdWZCSGAHO/PKPRGKsnp2drU4YM2Z4xaGa6y0KnX9h/3j7JQMSMDLVpFNCaEDjrMurwh0IY0ZeCvZtPojfL12KR//2Nxy9X/BVRKgoCZKSk9HW1oYWpxMqF7sJKAREjABnyOg02jRBAEwblRu344hnji0+/oYUi2HGvIJUTO/nwOBEky4EqF/ljAsOWaKwW2QEgjqCYRWLRvTDI6+9hJ8sXozCSB3fqYpJv1SAlyRwXacN9fXQOLZEJHURI8AZMDoATglBUnLyxIDKf1DZ5LtiSIot64IcByZm2ZBhk3VVF9Qb5qy3gRCgIKDkXxYJ6Ry5diPGxst45LHH8MJzz51W5+8pvQGloqurk+6vrHABqMC3s9X7H00AclQSpQPgEqUYnJ8/tLGjaw6ImGdT6OQpOXZMzbGjMM2iKxJBQBXME9IZiRg8Wj7EGEEgrMPVHYZJppAYQ3mrF4e8OsimDXC7XIiLjz+t4+NOBl3X9eqDB1lDY+NHAGkTvcKPHiPAN9jpA6ATAOOLioYeaW+/TA2G53d7uyeOybSxcZk2TMiyIctm0DwhjR3xhJhVYbApDOyY/f3ePflQWEd7RwBGxlDfE8QH1Q04EiLIyMhER4sTzpaWr0UAQgjC4TC6OjvJurJPidsbWNGbG5y/CeCZJkDU1Rtgss42KdLVzS3NcwfGGU1Fg5IxLsOKIUlmTReC1riC9NPDbokQIMdhgE1hxwRdHpn5XNXR1RXCYXcQZXVtqAkAhWPG47arr0ZaRgbuvfsu2O22U2b7+JJjYVwuF9+9exfdvGlzHXJz3xNHjpDzefafSQJQAnCz3b4oxWZaOijRPHREmhVFaRYMSjRplIDWuYPk/eouqdOvIsEsYXCiGcmW3hYtLVLpy4UApQRmiXJ3dwhbD7vJ2poW0sxlTLxgOm6ePx9Dhw5FMBxGOBTC3598GpmZWV+JAFHje3t64HQ6ecmby6Smto7fgXQGz1f170xLwQyArthsc0emxb07e1ACJmVZdYdBwsHOAN3b6iPVnQGYJIrhqRYMT7EgwSxB1QVULiAEICAgESLMCuWBoE7K67vp6loXmjSGGTMv0RdccQXSMzKoz+cjwWAQcXFx6J+Xh7i4OHydA6GCgQAaGhu1N19/TXrogfvf7A6GrznfY/+Z9AACADLt5rvHZdrEsj2t2or9HbLGBXxhHeMybLhkQDyGJpuhMIqAyuEN6xE2EhgZ4UZZ4u6gKq2r8bC1tS5UdQUPa1wLZaamDDRLjNUfqQOhFImJiXpCQgIZPGQIjSRwJ8rBX3AuYPQAaWdzs75+XZn07NP/qNcD8i8FQvR8XvqdSQIQQnpPQEs2y5am7hDxBDXmCekoSDbjVzP7Id1mgKoLdIc0+MMaGAUUSoVJJlznIA3dYVre3EU/q3OHa12hD4NcPH9RvrJ2zpj56p0vvjhgV8WBaQ6TYW5Obu6MCRMnmiZfMA2qpokhQ4bqksTY0V7tZM0kRws/ra2tcHW5tI0b1kkP/N99rvb2tnkBQjogzmiZ13kdAqJjS8cPyKzIT7IMKa11cUIIvTg/DtcXpuFghx8CgFmmIsdh4AZG4PRqbH+HH1saulHZ5qtp9YVLArr6MvF694tTSLlCiDwKzE1NiPtR3sCBY6bP+B6+d9FMjCoq4omJifyovfJj28nCIXi9Png8Hr2jvV28v/I96YXnnm3o6OhaENT1bf8prv9M5gAUgMhOTS79YVHatLcq2rU2nypnOwxiUpZdDEky8WyHgXAQVt0VwI5mLypbfe6WntDHXo0v073uNQTwi2MlYn6cpsAB8CgZqBDTDTJZkJqaNm/EyFFZEydNRuHoMcjKyhYJiQl6tMBTVVX4vF7S1tbGDlRW4t0Vb2Pr5o0riMF6u8vtrsd/mPHPaBLITNZ5U/OSVozJsMIT1DCtnwOqLlDfHcaO5h4caPO5W31qqTekreRQPyJ+v1Mc+xviS9xwVFXUAAJCgDghHN3ATItBmpuUmjIzJSUtIy8vD2lp6ZAVBbquocXpxMGDB3Ckrm59p6v7cU5pyfm83//vKgihBOAWe/xNOfHGO7MchjxPQONHPKE6t1/dENS1jwD9MwQCzSepTfg65VasT2kkpHcDTwiHBIzSgFEykCzLJEFVhUcF6gBsJ4Ts7FX5BT3f5d5/N7lkAAWAMnAMIJMTZ7H0LRIx+iZRdvz7AaMvjz5qdUBw7rw065wtCWNRGVh8OzP96+xBkAuP+nDdsad1xWbpd/Q/yFEagYgNewwxxBBDDDHEEEMMMcQ6g/BNj5vH0qVLydKlS1FSUtL3TMnJyaf1fGVlZSgoKOhbnVRUVIjIb4rv6jXuMQKcBpYsWUILCgpIcnIyKSsrQ+TN3mfcQMuXL2dRMk2fPp1HSCFiBPgODb906VJEjkM9Bvv377e11NRYunXdCsBstVqTXO3tgsiy2eFwjAmFQlRVVaHrOulrCwdAJQkyY8JmsxFvT09Vj9/vTLDbqQZ0B4PBLpvNptpsNvfEiRO7T0WKRYsW6TECfIdYuXJlpq7rhZqmjQXnyYTS0UKIfM65EYCJECKbTKa+/v/TeS8Q0Hv6ZvQ9AuFwGJqqhkGIRgjxUcbqKaVNXNP2Gg2GGoPZ/PlFF12093wJDeRsn/nFxcW8pKRkqqIo94RDoXGKoiRFT/DsbffW+lq8IxePPFhvddnpDQIR/xoLQikl0X2D6Kli0S3lUCikKrK8H8Crc+bN+yt6t6XPWTKc1U2PBQUFpPdEaXGB0WCYZbFYkqLl216vV4SCQV3XdU3XdU0IoQJQCSE82jdCCKGnc0UJQwBBCNGFECrnXNU0TQuFQprf7xeBQACccxiNRtlitY4Mq+qVH374oXR0IhrzAGcQy5Yty1cU5TIIMVEIMUgIMZgQYo2+6lVirO+c4ag30PXTeCmUEKCRGR4tEo2ePh49VFLTtACAFl3X9yiKUqsYDKtmz55dSggRQghyLnuAc5a5paWlaR1OZxahNBGAlcjysHAwyAwGw2Cd80QhhEGW5URN08QX1QdSxqjQdbfOuUeWZYVR2qJxfsggSYGgqh4khHQbDIaaQYMGtQwaNCgUWwb+G/OB6dOn0/b2dnG62XfkNe/iy+sYCT/d5WBFRQUpKCgQixYt4ufDUpCcywJQSUkJPV70aW9vF1Ex5zTe3dM3DsuXL6cVFRUiqjMc/1vnqyh0Xve9fYXni9UoxBBDDDHEEEMMMcQQQwwxxBBDDDHEEEMMMcQQQwwxxBBDDDHEEEMMMcQQQwwxxBBDDDHEEEMMOHc7bIyxUfjPhBCC/X+/NLU7FbOC5AAAAABJRU5ErkJggg=="><div><div class="n">GhostWiFi Lab</div><div class="v">Capturas sintéticas Wi-Fi y BLE · Ghost Academy</div></div>
+<nav class="tabs"><button data-v="inicio">Inicio</button><button data-v="capturas">Capturas</button><button data-v="retos">Retos</button><button data-v="chuleta">Chuleta</button><button data-v="acerca">Acerca de</button><button id="tema" title="Cambiar tema">◐</button></nav></header>
+<main id="vista"></main>
+<footer><p>GhostWiFi Lab · MIT · Todo ficticio: redes, equipos y claves inventados. No captura aire real. <a href="https://unfantasmaenelsistema.com">unfantasmaenelsistema.com</a></p></footer>
+<script>/* gwf-engine.js — motor de capturas SINTETICAS de GhostWiFi (802.11 y BLE). Sin dependencias; funciona en navegador y en Node.
+   Todo es ficticio: redes, equipos y direcciones inventados. Las capturas son formalmente validas (se comprueban con tshark),
+   pero NO contienen claves reales ni permiten recuperar ninguna contrasena (los MIC y el material cifrado son aleatorios). */
+(function (root) {
+'use strict';
+
+/* ---------- utilidades ---------- */
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hex(b) { var s = ''; for (var i = 0; i < b.length; i++) s += ('0' + b[i].toString(16)).slice(-2); return s; }
+function mac(s) { return s.split(':').map(function (x) { return parseInt(x, 16); }); }
+function macStr(b) { return Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(':'); }
+function u16le(v) { return [v & 255, (v >> 8) & 255]; }
+function u16be(v) { return [(v >> 8) & 255, v & 255]; }
+function u32le(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+function u64le(v) { var lo = v % 4294967296, hi = Math.floor(v / 4294967296); return u32le(lo).concat(u32le(hi)); }
+function u64be(v) { return u64le(v).reverse(); }
+function ascii(s) { var o = []; for (var i = 0; i < s.length; i++) o.push(s.charCodeAt(i) & 255); return o; }
+function utf8(s) { var e = new TextEncoder().encode(s); return Array.prototype.slice.call(e); }
+var CRC_T = (function () { var t = [], c, n, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(a) { var c = 0xFFFFFFFF; for (var i = 0; i < a.length; i++) c = CRC_T[(c ^ a[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function randBytes(rnd, n) { var o = []; for (var i = 0; i < n; i++) o.push(Math.floor(rnd() * 256)); return o; }
+
+/* ---------- 802.11 ---------- */
+var FREQ = { 1: 2412, 6: 2437, 11: 2462, 36: 5180, 40: 5200, 44: 5220, 48: 5240 };
+function radiotap(chan, dbm, rateHalfMbps) {
+  var f = FREQ[chan] || 2437, fl = chan > 14 ? 0x0140 : 0x00a0;           // OFDM+5GHz / OFDM+2GHz
+  // presentes: flags(1) rate(2) channel(3) dbm_antsignal(5) = 0x2e ; flags 0x10 = FCS al final
+  return [0, 0, 15, 0].concat(u32le(0x0000002e), [0x10, rateHalfMbps || 12], u16le(f), u16le(fl), [dbm & 255]);
+}
+function fc(type, subtype, flags) { return [(subtype << 4) | (type << 2), flags || 0]; }
+var T = { MGMT: 0, CTRL: 1, DATA: 2 };
+function hdr(f, dur, a1, a2, a3, seq) { return f.concat(u16le(dur || 0), mac(a1), mac(a2), mac(a3), u16le((seq & 0xfff) << 4)); }
+function withFcs(frame) { return frame.concat(u32le(crc32(frame))); }
+function ie(id, data) { return [id, data.length].concat(data); }
+var RATES = [0x82, 0x84, 0x8b, 0x96, 0x0c, 0x12, 0x18, 0x24];
+function rsn(kind, pmf) {                       // kind: 'psk' | 'sae' | 'eap'
+  var akm = kind === 'sae' ? 8 : kind === 'eap' ? 1 : 2, caps = pmf === 'req' ? 0x00c0 : pmf === 'cap' ? 0x0080 : 0;
+  return ie(48, [1, 0, 0x00, 0x0f, 0xac, 4, 1, 0, 0x00, 0x0f, 0xac, 4, 1, 0, 0x00, 0x0f, 0xac, akm].concat(u16le(caps)));
+}
+function bodyBeacon(ap, tsUs) {
+  var cap = ap.sec === 'open' ? 0x0401 : 0x0411;
+  var b = u64le(tsUs).concat(u16le(0x0064), u16le(cap), ie(0, utf8(ap.ssid)), ie(1, RATES), ie(3, [ap.chan]), ie(5, [0, 1, 0, 0]));
+  if (ap.sec !== 'open') b = b.concat(rsn(ap.sec, ap.pmf));
+  return b;
+}
+function beacon(ap, tsUs, seq, dbm) {
+  var f = hdr(fc(T.MGMT, 8), 0, 'ff:ff:ff:ff:ff:ff', ap.bssid, ap.bssid, seq).concat(bodyBeacon(ap, tsUs));
+  return radiotap(ap.chan, dbm, 12).concat(withFcs(f));
+}
+function probeResp(ap, to, tsUs, seq, dbm) {
+  var f = hdr(fc(T.MGMT, 5), 44, to, ap.bssid, ap.bssid, seq).concat(bodyBeacon(ap, tsUs));
+  return radiotap(ap.chan, dbm, 12).concat(withFcs(f));
+}
+function probeReq(sta, ssid, chan, seq, dbm) {
+  var f = hdr(fc(T.MGMT, 4), 0, 'ff:ff:ff:ff:ff:ff', sta, 'ff:ff:ff:ff:ff:ff', seq).concat(ie(0, utf8(ssid)), ie(1, RATES.slice(0, 4)), ie(50, RATES.slice(4)));
+  return radiotap(chan, dbm, 2).concat(withFcs(f));
+}
+function auth(from, to, bssid, chan, seqNo, status, seq, dbm) {
+  var f = hdr(fc(T.MGMT, 11), 44, to, from, bssid, seq).concat(u16le(0), u16le(seqNo), u16le(status));
+  return radiotap(chan, dbm, 12).concat(withFcs(f));
+}
+function assocReq(sta, ap, seq, dbm) {
+  var f = hdr(fc(T.MGMT, 0), 44, ap.bssid, sta, ap.bssid, seq).concat(u16le(ap.sec === 'open' ? 0x0401 : 0x0411), u16le(10), ie(0, utf8(ap.ssid)), ie(1, RATES.slice(0, 4)), ie(50, RATES.slice(4)));
+  if (ap.sec !== 'open') f = f.concat(rsn(ap.sec, ap.pmf === 'req' ? 'req' : ap.pmf));
+  return radiotap(ap.chan, dbm, 12).concat(withFcs(f));
+}
+function assocResp(ap, sta, aid, seq, dbm) {
+  var f = hdr(fc(T.MGMT, 1), 44, sta, ap.bssid, ap.bssid, seq).concat(u16le(ap.sec === 'open' ? 0x0401 : 0x0411), u16le(0), u16le(0xc000 | aid), ie(1, RATES));
+  return radiotap(ap.chan, dbm, 12).concat(withFcs(f));
+}
+function deauth(from, to, bssid, chan, reason, seq, dbm) {
+  var f = hdr(fc(T.MGMT, 12), 0, to, from, bssid, seq).concat(u16le(reason));
+  return radiotap(chan, dbm, 12).concat(withFcs(f));
+}
+function qosData(dir, sta, ap, other, chan, payload, flagsExtra, seq, dbm) {      // dir: 'to' (STA->AP) | 'from' (AP->STA)
+  var flags = (dir === 'to' ? 0x01 : 0x02) | (flagsExtra || 0), a1, a2, a3;
+  if (dir === 'to') { a1 = ap; a2 = sta; a3 = other; } else { a1 = sta; a2 = ap; a3 = other; }
+  var f = hdr(fc(T.DATA, 8, flags), 44, a1, a2, a3, seq).concat([0, 0], payload);
+  return radiotap(chan, dbm, 12).concat(withFcs(f));
+}
+function ccmpPayload(rnd, pn, len) { return [pn & 255, (pn >> 8) & 255, 0, 0x20, 0, 0, 0, 0].concat(randBytes(rnd, len), randBytes(rnd, 8)); }
+var LLC_EAPOL = [0xaa, 0xaa, 0x03, 0, 0, 0, 0x88, 0x8e];
+function eapolKey(info, keyLen, replay, nonce, mic, keyData) {
+  var body = [2].concat(u16be(info), u16be(keyLen), u64be(replay), nonce, new Array(16).fill(0), new Array(8).fill(0), new Array(8).fill(0), mic, u16be(keyData.length), keyData);
+  return LLC_EAPOL.concat([2, 3], u16be(body.length), body);
+}
+
+function ipCsum(h) { var sum = 0; for (var i = 0; i < h.length; i += 2) sum += (h[i] << 8) | h[i + 1]; while (sum >> 16) sum = (sum & 0xffff) + (sum >> 16); return (~sum) & 0xffff; }
+function ipUdp(rnd, src, dst, sport, dport, n) {     // LLC/SNAP + IPv4 + UDP validos (para trafico en claro)
+  var data = randBytes(rnd, n), udpLen = 8 + data.length, tot = 20 + udpLen, ip = [0x45, 0].concat(u16be(tot), u16be(Math.floor(rnd() * 65535)), [0x40, 0, 64, 17, 0, 0], src, dst);
+  var c = ipCsum(ip); ip[10] = c >> 8; ip[11] = c & 255;
+  return [0xaa, 0xaa, 0x03, 0, 0, 0, 0x08, 0x00].concat(ip, u16be(sport), u16be(dport), u16be(udpLen), [0, 0], data);
+}
+/* ---------- BLE (Link Layer, DLT 251) ---------- */
+function bleAddr(s) { return mac(s).reverse(); }
+function bleCrc(pdu) {                           // CRC-24 del enlace (polinomio 0x00065B, inicial 0x555555 en canales de anuncio)
+  var st = 0x555555, mask = 0x5a6000, i, j, cur, nb;
+  for (i = 0; i < pdu.length; i++) { cur = pdu[i]; for (j = 0; j < 8; j++) { nb = (st ^ cur) & 1; cur >>= 1; st >>= 1; if (nb) { st |= 1 << 23; st ^= mask; } } }
+  return st & 0xffffff;
+}
+function blePhdr(ch, dbm) {                      // DLT 256: canal RF, potencia, AA de referencia y banderas (deswhitened, CRC comprobado y valido)
+  var idx = ch === 37 ? 0 : ch === 38 ? 12 : 39;
+  return [idx, dbm & 255, 0x80, 0].concat(u32le(0x8e89bed6), u16le(0x0003 | 0x0010 | 0x0400 | 0x0800));
+}
+function bleAdv(type, txAdd, payload) {
+  var hdr0 = (txAdd ? 0x40 : 0) | (type & 15), pdu = [hdr0, payload.length].concat(payload), c = bleCrc(pdu);
+  return [0xd6, 0xbe, 0x89, 0x8e].concat(pdu, [c & 255, (c >> 8) & 255, (c >> 16) & 255]);
+}
+function adStruct(t, d) { return [d.length + 1, t].concat(d); }
+
+/* ---------- escenario ---------- */
+var APS = {
+  prod: { ssid: 'NEXO-PROD', bssid: '02:a0:00:00:00:10', chan: 6, sec: 'psk', pmf: 'none', dbm: -52, rol: 'legitimo' },
+  inv:  { ssid: 'NEXO-INVITADOS', bssid: '02:a0:00:00:00:20', chan: 11, sec: 'psk', pmf: 'none', dbm: -58, rol: 'legitimo' },
+  ofi:  { ssid: 'NEXO-OFICINA', bssid: '02:a0:00:00:00:30', chan: 36, sec: 'sae', pmf: 'req', dbm: -61, rol: 'legitimo' },
+  falso:{ ssid: 'NEXO-PROD', bssid: '02:bb:00:00:00:99', chan: 11, sec: 'open', pmf: 'none', dbm: -34, rol: 'falso' }
+};
+var CLIENTES = {
+  pc1:   { mac: '3c:00:00:00:01:01', nombre: 'Portátil de dirección (dirección fija)', fija: true },
+  movil: { mac: '5a:7c:11:22:33:44', nombre: 'Móvil de Marcos (MAC aleatoria)', fija: false },
+  tablet:{ mac: '5e:19:aa:bb:cc:dd', nombre: 'Tableta de producción (MAC aleatoria)', fija: false },
+  lector:{ mac: '3c:00:00:00:02:02', nombre: 'Lector de códigos (dirección fija)', fija: true }
+};
+
+function generar(seed) {
+  var rnd = mulberry32(seed || 20261201), caps = [], t0 = 1764590400, seqN = {};
+  function sq(k) { seqN[k] = ((seqN[k] || Math.floor(rnd() * 400)) + 1) % 4096; return seqN[k]; }
+  function jit(dbm, d) { return Math.round(dbm + (rnd() - .5) * (d || 4)); }
+
+  /* ---- captura 1: descubrimiento (beacons, sondeos) ---- */
+  (function () {
+    var P = [], t = 0;
+    var aps = [APS.prod, APS.inv, APS.ofi];
+    for (var i = 0; i < 12; i++) {
+      aps.forEach(function (ap, k) { P.push({ t: t + k * 9000, b: beacon(ap, (t + k * 9000) * 1 + 9000000, sq(ap.bssid), jit(ap.dbm)), m: { tipo: 'beacon', ap: ap.bssid } }); });
+      t += 102400;
+    }
+    // sondeos dirigidos y comodin (fuga de privacidad)
+    var sondeos = [[CLIENTES.movil.mac, ''], [CLIENTES.movil.mac, 'CasaDeJose-5G'], [CLIENTES.movil.mac, 'Hotel_Costa_Blanca'], [CLIENTES.tablet.mac, ''], [CLIENTES.pc1.mac, 'NEXO-PROD'], [CLIENTES.pc1.mac, 'NEXO-PROD'], [CLIENTES.pc1.mac, 'AeropuertoWiFi']];
+    sondeos.forEach(function (s, i) {
+      var tt = 90000 + i * 140000;
+      P.push({ t: tt, b: probeReq(s[0], s[1], 6, sq(s[0]), jit(-60, 8)), m: { tipo: 'probe-req', cliente: s[0], ssid: s[1] } });
+      if (s[1] === '' || s[1] === 'NEXO-PROD') P.push({ t: tt + 2500, b: probeResp(APS.prod, s[0], tt + 2500 + 9000000, sq(APS.prod.bssid), jit(APS.prod.dbm)), m: { tipo: 'probe-resp', ap: APS.prod.bssid } });
+    });
+    P.sort(function (a, b) { return a.t - b.t; });
+    caps.push({ id: 'descubrimiento', titulo: 'Descubrimiento: balizas y sondeos', desc: 'Lo que cualquiera ve en el aire sin asociarse: tres redes de Nexo y los sondeos de varios clientes.', enlace: 127, tipo: 'wifi', t0: t0, paquetes: P });
+  })();
+
+  /* ---- captura 2: handshake WPA2 con PMKID ---- */
+  (function () {
+    var P = [], t = 0, ap = APS.prod, sta = CLIENTES.movil.mac, chan = ap.chan, anonce = randBytes(rnd, 32), snonce = randBytes(rnd, 32), pmkid = randBytes(rnd, 16), zero = new Array(16).fill(0);
+    for (var i = 0; i < 4; i++) P.push({ t: i * 102400, b: beacon(ap, i * 102400 + 9000000, sq(ap.bssid), jit(ap.dbm)), m: { tipo: 'beacon', ap: ap.bssid } });
+    var base = 200000;
+    P.push({ t: base, b: probeReq(sta, 'NEXO-PROD', chan, sq(sta), -58), m: { tipo: 'probe-req', cliente: sta } });
+    P.push({ t: base + 1800, b: probeResp(ap, sta, base + 9001800, sq(ap.bssid), jit(ap.dbm)), m: { tipo: 'probe-resp' } });
+    P.push({ t: base + 4000, b: auth(sta, ap.bssid, ap.bssid, chan, 1, 0, sq(sta), -58), m: { tipo: 'auth', paso: 1 } });
+    P.push({ t: base + 5200, b: auth(ap.bssid, sta, ap.bssid, chan, 2, 0, sq(ap.bssid), jit(ap.dbm)), m: { tipo: 'auth', paso: 2 } });
+    P.push({ t: base + 7000, b: assocReq(sta, ap, sq(sta), -58), m: { tipo: 'assoc-req' } });
+    P.push({ t: base + 8600, b: assocResp(ap, sta, 1, sq(ap.bssid), jit(ap.dbm)), m: { tipo: 'assoc-resp' } });
+    var m1 = eapolKey(0x008a, 16, 1, anonce, zero, [0xdd, 0x14, 0x00, 0x0f, 0xac, 0x04].concat(pmkid));
+    var m2 = eapolKey(0x010a, 0, 1, snonce, randBytes(rnd, 16), [0x30, 0x14, 1, 0, 0x00, 0x0f, 0xac, 4, 1, 0, 0x00, 0x0f, 0xac, 4, 1, 0, 0x00, 0x0f, 0xac, 2, 0, 0]);
+    var m3 = eapolKey(0x13ca, 16, 2, anonce, randBytes(rnd, 16), randBytes(rnd, 56));
+    var m4 = eapolKey(0x030a, 0, 2, new Array(32).fill(0), randBytes(rnd, 16), []);
+    P.push({ t: base + 12000, b: qosData('from', sta, ap.bssid, ap.bssid, chan, m1, 0, sq(ap.bssid), jit(ap.dbm)), m: { tipo: 'eapol', mensaje: 1 } });
+    P.push({ t: base + 14500, b: qosData('to', sta, ap.bssid, sta, chan, m2, 0, sq(sta), -58), m: { tipo: 'eapol', mensaje: 2 } });
+    P.push({ t: base + 17000, b: qosData('from', sta, ap.bssid, ap.bssid, chan, m3, 0, sq(ap.bssid), jit(ap.dbm)), m: { tipo: 'eapol', mensaje: 3 } });
+    P.push({ t: base + 19000, b: qosData('to', sta, ap.bssid, sta, chan, m4, 0, sq(sta), -58), m: { tipo: 'eapol', mensaje: 4 } });
+    for (var k = 0; k < 14; k++) {
+      var dir = k % 2 ? 'from' : 'to';
+      P.push({ t: base + 60000 + k * 31000, b: qosData(dir, sta, ap.bssid, dir === 'to' ? ap.bssid : sta, chan, ccmpPayload(rnd, k + 1, 40 + Math.floor(rnd() * 400)), 0x40, sq(dir === 'to' ? sta : ap.bssid), dir === 'to' ? -58 : jit(ap.dbm)), m: { tipo: 'datos-cifrados' } });
+    }
+    for (var j = 4; j < 10; j++) P.push({ t: j * 102400 + 2000, b: beacon(ap, j * 102400 + 9002000, sq(ap.bssid), jit(ap.dbm)), m: { tipo: 'beacon', ap: ap.bssid } });
+    P.sort(function (a, b) { return a.t - b.t; });
+    caps.push({ id: 'handshake', titulo: 'Un cliente se une a NEXO-PROD (WPA2-Personal)', desc: 'Autenticación, asociación y los cuatro mensajes EAPOL. El mensaje 1 lleva un PMKID.', enlace: 127, tipo: 'wifi', t0: t0 + 60, paquetes: P });
+  })();
+
+  /* ---- captura 3: desautenticacion y punto de acceso falso ---- */
+  (function () {
+    var P = [], ap = APS.prod, fk = APS.falso, sta = CLIENTES.tablet.mac, i;
+    for (i = 0; i < 10; i++) {
+      P.push({ t: i * 102400, b: beacon(ap, i * 102400 + 9000000, sq(ap.bssid), jit(ap.dbm)), m: { tipo: 'beacon', ap: ap.bssid } });
+      if (i > 3) P.push({ t: i * 102400 + 31000, b: beacon(fk, i * 102400 + 31000 + 4000000, sq(fk.bssid), jit(fk.dbm, 3)), m: { tipo: 'beacon', ap: fk.bssid, falso: true } });
+    }
+    for (i = 0; i < 12; i++) {
+      var dir = i % 2 ? 'from' : 'to';
+      P.push({ t: 150000 + i * 40000, b: qosData(dir, sta, ap.bssid, dir === 'to' ? ap.bssid : sta, ap.chan, ccmpPayload(rnd, i + 1, 60 + Math.floor(rnd() * 300)), 0x40, sq(dir === 'to' ? sta : ap.bssid), dir === 'to' ? -63 : jit(ap.dbm)), m: { tipo: 'datos-cifrados' } });
+    }
+    var td = 700000;
+    for (i = 0; i < 24; i++) {                          // rafaga de desautenticacion con la direccion del AP, misma secuencia
+      P.push({ t: td + i * 11000, b: deauth(ap.bssid, sta, ap.bssid, ap.chan, 7, 2001 + (i >> 3), -33), m: { tipo: 'deauth', ataque: true } });
+    }
+    for (i = 0; i < 8; i++) P.push({ t: td + 3000 + i * 29000, b: deauth(ap.bssid, 'ff:ff:ff:ff:ff:ff', ap.bssid, ap.chan, 7, 2005 + i, -33), m: { tipo: 'deauth', ataque: true, difusion: true } });
+    var tr = 1100000;                                    // el cliente se pasa al AP falso (mismo SSID, canal 11, sin cifrado)
+    P.push({ t: tr, b: probeReq(sta, 'NEXO-PROD', fk.chan, sq(sta), -45), m: { tipo: 'probe-req' } });
+    P.push({ t: tr + 1700, b: probeResp(fk, sta, tr + 4001700, sq(fk.bssid), -34), m: { tipo: 'probe-resp', ap: fk.bssid, falso: true } });
+    P.push({ t: tr + 4000, b: auth(sta, fk.bssid, fk.bssid, fk.chan, 1, 0, sq(sta), -45), m: { tipo: 'auth', paso: 1 } });
+    P.push({ t: tr + 5000, b: auth(fk.bssid, sta, fk.bssid, fk.chan, 2, 0, sq(fk.bssid), -34), m: { tipo: 'auth', paso: 2 } });
+    P.push({ t: tr + 7000, b: assocReq(sta, fk, sq(sta), -45), m: { tipo: 'assoc-req', ap: fk.bssid } });
+    P.push({ t: tr + 8500, b: assocResp(fk, sta, 1, sq(fk.bssid), -34), m: { tipo: 'assoc-resp', ap: fk.bssid, falso: true } });
+    for (i = 0; i < 8; i++) {                            // tras asociarse al falso, el trafico ya no va cifrado a nivel Wi-Fi
+      var dd = i % 2 ? 'from' : 'to', body = ipUdp(rnd, [192, 168, 77, 20], [192, 168, 77, 1], 40000 + i, 55555, 40 + Math.floor(rnd() * 60));
+      P.push({ t: tr + 60000 + i * 33000, b: qosData(dd, sta, fk.bssid, dd === 'to' ? fk.bssid : sta, fk.chan, body, 0, sq(dd === 'to' ? sta : fk.bssid), dd === 'to' ? -45 : -34), m: { tipo: 'datos-en-claro', falso: true } });
+    }
+    for (i = 10; i < 14; i++) { P.push({ t: i * 102400, b: beacon(ap, i * 102400 + 9000000, sq(ap.bssid), jit(ap.dbm)), m: { tipo: 'beacon', ap: ap.bssid } }); P.push({ t: i * 102400 + 31000, b: beacon(fk, i * 102400 + 35000000, sq(fk.bssid), jit(fk.dbm, 3)), m: { tipo: 'beacon', ap: fk.bssid, falso: true } }); }
+    P.sort(function (a, b) { return a.t - b.t; });
+    caps.push({ id: 'ataque', titulo: 'Desautenticación y un NEXO-PROD que no es NEXO-PROD', desc: 'Una ráfaga de tramas de desautenticación y un cliente que acaba en un punto de acceso con el mismo nombre.', enlace: 127, tipo: 'wifi', t0: t0 + 200, paquetes: P });
+  })();
+
+  /* ---- captura 4: BLE ---- */
+  (function () {
+    var P = [], i, impresora = 'c0:de:10:00:00:01', lector = 'c0:de:10:00:00:02', baliza = 'c0:de:10:00:00:03', movil = 'c0:de:10:00:00:99', rpa = ['6a:12:34:56:78:01', '5b:9f:22:33:44:02', '7c:00:aa:bb:cc:03'];
+    for (i = 0; i < 6; i++) {
+      var t = i * 250000;
+      P.push({ t: t, b: bleAdv(0, 0, bleAddr(impresora).concat(adStruct(1, [0x06]), adStruct(9, ascii('IMP-NEXO-02')), adStruct(0x0a, [0x04]))), m: { tipo: 'adv-ind', dispositivo: impresora } });
+      P.push({ t: t + 60000, b: bleAdv(0, 0, bleAddr(lector).concat(adStruct(1, [0x06]), adStruct(9, ascii('Lector-Nave-1')))), m: { tipo: 'adv-ind', dispositivo: lector } });
+      P.push({ t: t + 120000, b: bleAdv(2, 0, bleAddr(baliza).concat(adStruct(1, [0x06]), adStruct(0xff, [0xff, 0xff, 0x02, 0x15].concat(randBytes(mulberry32(7), 16), [0x00, 0x01, 0x00, 0x02, 0xc5])))), m: { tipo: 'adv-nonconn', dispositivo: baliza } });
+      P.push({ t: t + 170000, b: bleAdv(2, 1, bleAddr(rpa[i % 3]).concat(adStruct(1, [0x06]), adStruct(0xff, [0xff, 0xff, 0x01, 0x02, 0x03, 0x04]))), m: { tipo: 'adv-nonconn', dispositivo: rpa[i % 3], aleatoria: true } });
+    }
+    P.push({ t: 400000, b: bleAdv(3, 0, bleAddr(movil).concat(bleAddr(impresora))), m: { tipo: 'scan-req' } });
+    P.push({ t: 402000, b: bleAdv(4, 0, bleAddr(impresora).concat(adStruct(9, ascii('IMP-NEXO-02')), adStruct(0x16, [0x0a, 0x18, 0x01, 0x02]))), m: { tipo: 'scan-rsp' } });
+    var ll = [0x5a, 0x6b, 0x7c, 0x8d, 0x11, 0x22, 0x33, 0x10, 0x03, 0x00, 0x18, 0x00, 0x00, 0x00, 0x48, 0x00, 0xff, 0xff, 0xff, 0xff, 0x1f, 0x05];
+    P.push({ t: 700000, b: bleAdv(5, 0, bleAddr(movil).concat(bleAddr(impresora), ll)), m: { tipo: 'connect-ind', pares: 'Just Works (sin confirmación)' } });
+    P.sort(function (a, b) { return a.t - b.t; });
+    P.forEach(function (p, n) { p.b = blePhdr(37 + (n % 3), -55 - (n % 7)).concat(p.b); });       // seudocabecera de sniffer: CRC ya comprobado
+    caps.push({ id: 'ble', titulo: 'Bluetooth LE en la oficina', desc: 'Anuncios de una impresora, un lector y una baliza, direcciones aleatorias y una conexión.', enlace: 256, tipo: 'ble', t0: t0 + 400, paquetes: P });
+  })();
+
+  return { semilla: seed || 20261201, aps: APS, clientes: CLIENTES, capturas: caps };
+}
+
+/* ---------- pcap ---------- */
+function toPcap(cap) {
+  var out = [0xd4, 0xc3, 0xb2, 0xa1, 2, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff, 0xff, 0, 0].concat(u32le(cap.enlace));
+  cap.paquetes.forEach(function (p) {
+    var sec = cap.t0 + Math.floor(p.t / 1e6), us = p.t % 1e6, n = p.b.length;
+    out = out.concat(u32le(sec), u32le(us), u32le(n), u32le(n), p.b);
+  });
+  return new Uint8Array(out);
+}
+
+var API = { generar: generar, toPcap: toPcap, crc32: crc32, mac: mac, macStr: macStr, hex: hex, APS: APS, CLIENTES: CLIENTES, mulberry32: mulberry32 };
+if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.GWF = API;
+})(typeof self !== 'undefined' ? self : globalThis);
+</script>
+<script>/* GhostWiFi Lab · analizador de capturas sinteticas de Wi-Fi y Bluetooth LE. Todo ficticio, todo local. */
+(function () {
+'use strict';
+var G = (typeof GWF !== 'undefined') ? GWF : null;
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function h2(n) { return ('0' + n.toString(16)).slice(-2); }
+function mac(b, o) { var s = []; for (var i = 0; i < 6; i++) s.push(h2(b[o + i])); return s.join(':'); }
+function u16(b, o) { return b[o] | (b[o + 1] << 8); }
+function u16b(b, o) { return (b[o] << 8) | b[o + 1]; }
+function hexs(b, o, n) { var s = ''; for (var i = 0; i < n; i++) s += h2(b[o + i]); return s; }
+function ascii(b, o, n) { var s = ''; for (var i = 0; i < n; i++) s += String.fromCharCode(b[o + i]); try { return decodeURIComponent(escape(s)); } catch (e) { return s; } }
+
+/* ============ disector ============ */
+var SUB = { 0: 'Association Request', 1: 'Association Response', 4: 'Probe Request', 5: 'Probe Response', 8: 'Beacon frame', 10: 'Disassociation', 11: 'Authentication', 12: 'Deauthentication' };
+var REASON = { 1: 'Unspecified reason', 2: 'Previous authentication no longer valid', 3: 'Deauthenticated because sending STA is leaving', 4: 'Disassociated due to inactivity', 6: 'Class 2 frame received from nonauthenticated STA', 7: 'Class 3 frame received from nonassociated STA', 15: '4-Way Handshake timeout' };
+var CIPH = { 4: 'CCMP', 2: 'TKIP', 8: 'GCMP' }, AKM = { 1: '802.1X (EAP)', 2: 'PSK', 8: 'SAE (WPA3)', 6: 'PSK-SHA256' };
+function node(t, o, l, c) { return { t: t, o: o, l: l, c: c || null }; }
+
+function dissWifi(b, num, tms) {
+  var f = { 'frame': true, 'frame.number': num, 'frame.len': b.length, 'frame.time_relative': +(tms / 1e6).toFixed(6), 'radiotap': true, 'wlan': true };
+  var rt = u16(b, 2), flagsR = b[8], rate = b[9], freq = u16(b, 10), dbm = (b[14] << 24) >> 24, hasFcs = !!(flagsR & 0x10);
+  var chan = freq >= 5000 ? Math.round((freq - 5000) / 5) : Math.round((freq - 2407) / 5);
+  f['radiotap.dbm_antsignal'] = dbm; f['wlan_radio.channel'] = chan; f['wlan_radio.frequency'] = freq; f['radiotap.datarate'] = rate / 2;
+  var o = rt, end = b.length - (hasFcs ? 4 : 0), fc0 = b[o], fc1 = b[o + 1], type = (fc0 >> 2) & 3, sub = (fc0 >> 4) & 15;
+  f['wlan.fc.type'] = type; f['wlan.fc.subtype'] = sub; f['wlan.fc.type_subtype'] = (type << 4) | sub;
+  f['wlan.fc.tods'] = !!(fc1 & 1); f['wlan.fc.fromds'] = !!(fc1 & 2); f['wlan.fc.retry'] = !!(fc1 & 8); f['wlan.fc.protected'] = !!(fc1 & 0x40);
+  var a1 = mac(b, o + 4), a2 = mac(b, o + 10), a3 = mac(b, o + 16), seq = u16(b, o + 22) >> 4, da, sa, bssid;
+  if (type === 0) { da = a1; sa = a2; bssid = a3; } else if (fc1 & 1) { bssid = a1; sa = a2; da = a3; } else { da = a1; bssid = a2; sa = a3; }
+  f['wlan.da'] = da; f['wlan.sa'] = sa; f['wlan.bssid'] = bssid; f['wlan.ra'] = a1; f['wlan.ta'] = a2; f['wlan.seq'] = seq;
+  f['wlan.addr'] = [da, sa, bssid];
+  var fcsOk = null;
+  if (hasFcs && G) { var c = G.crc32(b.slice(rt, end)), e = (b[end] | (b[end + 1] << 8) | (b[end + 2] << 16) | (b[end + 3] << 24)) >>> 0; fcsOk = (c === e); f['wlan.fcs.status'] = fcsOk ? 'good' : 'bad'; }
+  var tree = [], info = '', proto = '802.11', k = '';
+  var treeRt = node('Radiotap Header v0, Length ' + rt, 0, rt, [node('Flags: 0x' + h2(flagsR) + (hasFcs ? ' (FCS al final)' : ''), 8, 1), node('Velocidad: ' + (rate / 2) + ' Mb/s', 9, 1), node('Canal: ' + freq + ' MHz [' + (freq >= 5000 ? '5' : '2,4') + ' GHz, canal ' + chan + ']', 10, 4), node('Potencia de señal: ' + dbm + ' dBm', 14, 1)]);
+  var treeW = node('IEEE 802.11 ' + (type === 0 ? 'Management' : type === 2 ? 'Data' : 'Control') + ', Flags: ' + (f['wlan.fc.protected'] ? 'P' : '.') + (f['wlan.fc.retry'] ? 'R' : '.'), rt, end - rt, [
+    node('Frame Control: 0x' + h2(fc0) + h2(fc1) + ' (tipo ' + type + ', subtipo ' + sub + ')', rt, 2), node('Duración: ' + u16(b, o + 2) + ' µs', rt + 2, 2),
+    node('Receptor (RA): ' + a1, rt + 4, 6), node('Transmisor (TA): ' + a2, rt + 10, 6), node('BSSID: ' + bssid, rt + 16, 6), node('Número de secuencia: ' + seq, rt + 22, 2)]);
+  var hl = type === 2 && sub === 8 ? 26 : 24, bo = o + hl;
+  if (type === 0) {
+    var body = [], p = bo, fixedLen = { 8: 12, 5: 12, 11: 6, 1: 6, 0: 4, 12: 2, 10: 2, 4: 0 }[sub] || 0;
+    var capv = 0;
+    if (sub === 8 || sub === 5) { capv = u16(b, p + 10); body.push(node('Marca de tiempo: ' + (b[p] | (b[p + 1] << 8) | (b[p + 2] << 16)) , p, 8), node('Intervalo de baliza: ' + u16(b, p + 8) + ' TU', p + 8, 2), node('Capacidades: 0x' + u16(b, p + 10).toString(16) + (capv & 0x10 ? ' (Privacy: cifrada)' : ' (abierta, sin Privacy)'), p + 10, 2)); f['wlan.fixed.capabilities.privacy'] = !!(capv & 0x10); f['wlan.fixed.beacon'] = u16(b, p + 8); }
+    if (sub === 11) { var al = u16(b, p), sn = u16(b, p + 2), st = u16(b, p + 4); body.push(node('Algoritmo de autenticación: ' + (al === 0 ? 'Open System (0)' : al), p, 2), node('Secuencia de autenticación: ' + sn, p + 2, 2), node('Código de estado: ' + (st === 0 ? 'Correcto (0)' : st), p + 4, 2)); f['wlan.fixed.auth.alg'] = al; f['wlan.fixed.auth_seq'] = sn; f['wlan.fixed.status_code'] = st; info = 'paso ' + sn; }
+    if (sub === 1) { f['wlan.fixed.status_code'] = u16(b, p + 2); f['wlan.fixed.aid'] = u16(b, p + 4) & 0x3fff; body.push(node('Código de estado: ' + u16(b, p + 2), p + 2, 2), node('AID: ' + (u16(b, p + 4) & 0x3fff), p + 4, 2)); }
+    if (sub === 0) { capv = u16(b, p); f['wlan.fixed.capabilities.privacy'] = !!(capv & 0x10); }
+    if (sub === 12 || sub === 10) { var rs = u16(b, p); f['wlan.fixed.reason_code'] = rs; body.push(node('Código de motivo: ' + (REASON[rs] || 'Motivo ' + rs) + ' (' + rs + ')', p, 2)); info = 'Reason=' + (REASON[rs] || rs); }
+    var ie = [], q = p + fixedLen, ssid = null;
+    while (q + 2 <= end) {
+      var id = b[q], ln = b[q + 1], d = q + 2;
+      if (d + ln > end) break;
+      if (id === 0) { ssid = ascii(b, d, ln); ie.push(node('SSID: "' + ssid + '"' + (ln === 0 ? ' (comodín: sondeo a cualquier red)' : ''), q, 2 + ln)); }
+      else if (id === 1 || id === 50) ie.push(node((id === 1 ? 'Velocidades admitidas' : 'Velocidades adicionales') + ': ' + Array.prototype.map.call(b.slice(d, d + ln), function (x) { return ((x & 0x7f) / 2) + (x & 0x80 ? '(B)' : ''); }).join(', '), q, 2 + ln));
+      else if (id === 3) { f['wlan.ds.current_channel'] = b[d]; ie.push(node('Canal DS: ' + b[d], q, 3)); }
+      else if (id === 5) ie.push(node('TIM (mapa de tráfico pendiente)', q, 2 + ln));
+      else if (id === 48) {
+        var g = d + 2, gc = b[g + 3], pc = u16(b, g + 4), pw = g + 6, ac = u16(b, pw + 4 * pc), akm = b[pw + 4 * pc + 2 + 3], rc = u16(b, pw + 4 * pc + 2 + 4 * ac), mfpc = !!(rc & 0x80), mfpr = !!(rc & 0x40);
+        f['wlan.rsn'] = true; f['wlan.rsn.akms.type'] = akm; f['wlan.rsn.pcs.type'] = b[pw + 3]; f['wlan.rsn.gcs.type'] = gc; f['wlan.rsn.capabilities.mfpc'] = mfpc; f['wlan.rsn.capabilities.mfpr'] = mfpr;
+        ie.push(node('RSN (seguridad): grupo ' + (CIPH[gc] || gc) + ', pareado ' + (CIPH[b[pw + 3]] || b[pw + 3]) + ', autenticación ' + (AKM[akm] || akm) + ', PMF ' + (mfpr ? 'obligatorio' : mfpc ? 'disponible' : 'no'), q, 2 + ln, [node('Suite de cifrado de grupo: ' + (CIPH[gc] || gc), g, 4), node('Suite pareada: ' + (CIPH[b[pw + 3]] || b[pw + 3]), pw, 4), node('Gestión de claves (AKM): ' + (AKM[akm] || akm), pw + 4 * pc + 2, 4), node('Capacidades RSN: 0x' + rc.toString(16) + ' · MFPC=' + mfpc + ' · MFPR=' + mfpr, pw + 4 * pc + 2 + 4 * ac, 2)]));
+      } else ie.push(node('Elemento ' + id + ' (' + ln + ' bytes)', q, 2 + ln));
+      q += 2 + ln;
+    }
+    if (ssid !== null) f['wlan.ssid'] = ssid;
+    if (!f['wlan.rsn'] && (sub === 8 || sub === 5)) f['wlan.rsn'] = false;
+    treeW.c = treeW.c.concat([node('Parámetros fijos', p, fixedLen, body)]);
+    if (ie.length) treeW.c.push(node('Parámetros etiquetados (' + ie.length + ')', p + fixedLen, q - p - fixedLen, ie));
+    info = (SUB[sub] || 'Gestión ' + sub) + ', SN=' + seq + (sub === 8 || sub === 5 || sub === 4 ? ', SSID=' + (ssid === '' ? 'Wildcard (Broadcast)' : ssid) : '') + (info && (sub === 12 || sub === 10) ? ', ' + info : '');
+    if (sub === 8 && f['wlan.rsn']) info += ' · ' + (AKM[f['wlan.rsn.akms.type']] || '');
+    k = sub === 8 ? 'k-beacon' : sub === 12 ? 'k-deauth' : sub === 4 ? 'k-probe' : '';
+    f['wlan.mgt'] = true;
+  } else if (type === 2) {
+    var prot = f['wlan.fc.protected'], body2 = [];
+    if (sub === 8) { f['wlan.qos'] = true; treeW.c.push(node('Control QoS: 0x' + h2(b[o + 24]) + h2(b[o + 25]), rt + 24, 2)); }
+    if (prot) { info = 'QoS Data, SN=' + seq + ' · Datos cifrados (CCMP)'; proto = '802.11'; f['wlan.ccmp'] = true; body2.push(node('Cabecera CCMP (8 bytes): PN=' + b[bo] + ' · KeyID=' + ((b[bo + 3] >> 6) & 3), bo, 8), node('Carga cifrada y MIC (' + (end - bo - 8) + ' bytes): ilegible sin la clave', bo + 8, end - bo - 8)); }
+    else if (b[bo] === 0xaa && b[bo + 1] === 0xaa && b[bo + 2] === 0x03) {
+      var et = u16b(b, bo + 6); f['llc'] = true; body2.push(node('LLC/SNAP: tipo de protocolo 0x' + et.toString(16).padStart(4, '0'), bo, 8));
+      if (et === 0x888e) {
+        proto = 'EAPOL'; f['eapol'] = true; var e = bo + 8, ki = u16b(b, e + 5), kl = u16b(b, e + 7), kdl = u16b(b, e + 95 + 4), kd = e + 99 + 0;
+        // cabecera EAPOL: version(1) tipo(1) longitud(2) + descriptor(1) keyinfo(2) keylen(2) replay(8) nonce(32) iv(16) rsc(8) id(8) mic(16) kdlen(2) kd
+        var base = e + 4, d0 = base, kinfo = u16b(b, base + 1), klen = u16b(b, base + 3), nonce = hexs(b, base + 13, 32), mic = hexs(b, base + 77, 16), kdn = u16b(b, base + 93), kdo = base + 95;
+        var ack = !!(kinfo & 0x80), micb = !!(kinfo & 0x100), inst = !!(kinfo & 0x40), sec = !!(kinfo & 0x200), msg = ack && !micb ? 1 : (!ack && micb && !sec && !inst) ? 2 : (ack && micb && inst) ? 3 : 4;
+        f['wlan_rsna_eapol.keydes.msgnr'] = msg; f['eapol.keydes.key_info'] = kinfo; f['eapol.keydes.key_len'] = klen; f['eapol.keydes.nonce'] = nonce; f['eapol.keydes.key_mic'] = mic;
+        var kdn_nodes = [], pm = null;
+        if (kdn >= 20 && b[kdo] === 0xdd && b[kdo + 2] === 0x00 && b[kdo + 3] === 0x0f && b[kdo + 4] === 0xac && b[kdo + 5] === 0x04) { pm = hexs(b, kdo + 6, 16); f['wlan.rsn.ie.pmkid'] = pm; kdn_nodes.push(node('PMKID (KDE): ' + pm, kdo, 22)); }
+        else if (kdn) kdn_nodes.push(node(msg === 2 ? 'Elemento RSN del cliente' : 'Datos de clave (cifrados)', kdo, kdn));
+        body2.push(node('Autenticación 802.1X (EAPOL) · versión ' + b[e] + ' · tipo Key (' + b[e + 1] + ') · longitud ' + u16b(b, e + 2), e, 4), node('Descriptor de clave: RSN (' + b[base] + ')', base, 1),
+          node('Información de clave: 0x' + kinfo.toString(16).padStart(4, '0') + ' · ACK=' + ack + ' · MIC=' + micb + ' · Install=' + inst + ' · Secure=' + sec, base + 1, 2), node('Longitud de clave: ' + klen, base + 3, 2), node('Contador de reproducción: ' + (b[base + 12]), base + 5, 8),
+          node('Nonce: ' + nonce.slice(0, 32) + '…', base + 13, 32), node('MIC de la clave: ' + mic, base + 77, 16), node('Longitud de los datos de clave: ' + kdn, base + 93, 2));
+        if (kdn_nodes.length) body2.push(node('Datos de clave', kdo, kdn, kdn_nodes));
+        info = 'Key (Message ' + msg + ' of 4)' + (pm ? ' · incluye PMKID' : ''); k = 'k-eapol';
+      } else if (et === 0x0800) {
+        var ip = bo + 8, ihl = (b[ip] & 15) * 4, src = b[ip + 12] + '.' + b[ip + 13] + '.' + b[ip + 14] + '.' + b[ip + 15], dst = b[ip + 16] + '.' + b[ip + 17] + '.' + b[ip + 18] + '.' + b[ip + 19], pr = b[ip + 9];
+        f['ip'] = true; f['ip.src'] = src; f['ip.dst'] = dst; f['ip.proto'] = pr; proto = 'IPv4';
+        body2.push(node('IPv4: ' + src + ' → ' + dst + ' (protocolo ' + pr + ')', ip, ihl));
+        if (pr === 17) { var up = ip + ihl; f['udp'] = true; f['udp.srcport'] = u16b(b, up); f['udp.dstport'] = u16b(b, up + 2); proto = 'UDP'; body2.push(node('UDP: puerto ' + u16b(b, up) + ' → ' + u16b(b, up + 2) + ', longitud ' + u16b(b, up + 4), up, 8)); info = 'UDP ' + src + ':' + u16b(b, up) + ' → ' + dst + ':' + u16b(b, up + 2) + ' · TRÁFICO EN CLARO'; f['wlan.cleartext'] = true; }
+      }
+    } else info = 'Data, SN=' + seq;
+    if (!info) info = 'QoS Data, SN=' + seq;
+    treeW.c = treeW.c.concat(body2.length ? [node('Datos', bo, end - bo, body2)] : []);
+    if (sub !== 8 && sub !== 4) f['wlan.data'] = true; else f['wlan.data'] = true;
+  } else info = 'Control';
+  tree = [node('Frame ' + num + ': ' + b.length + ' bytes', 0, b.length), treeRt, treeW];
+  if (hasFcs) tree.push(node('Secuencia de comprobación de trama (FCS): 0x' + (hexs(b, end, 4)) + (fcsOk ? ' [correcta]' : ' [INCORRECTA]'), end, 4));
+  return { num: num, t: tms, src: sa, dst: da, proto: proto, info: info, f: f, tree: tree, bytes: b, k: k, kind: type === 0 ? sub : 'd', bssid: bssid, len: b.length, dbm: dbm, chan: chan };
+}
+
+var BLE_T = { 0: 'ADV_IND', 1: 'ADV_DIRECT_IND', 2: 'ADV_NONCONN_IND', 3: 'SCAN_REQ', 4: 'SCAN_RSP', 5: 'CONNECT_IND', 6: 'ADV_SCAN_IND' };
+function dissBle(b, num, tms) {
+  var p = 10, aa = hexs(b, p, 4), h0 = b[p + 4], ln = b[p + 5], type = h0 & 15, tx = (h0 >> 6) & 1, pl = p + 6, ch = [37, 38, 39][b[0] === 0 ? 0 : b[0] === 12 ? 1 : 2], dbm = (b[1] << 24) >> 24;
+  function addr(o) { var a = []; for (var i = 5; i >= 0; i--) a.push(h2(b[o + i])); return a.join(':'); }
+  var f = { 'frame': true, 'frame.number': num, 'frame.len': b.length, 'frame.time_relative': +(tms / 1e6).toFixed(6), 'btle': true, 'btle.advertising_header.pdu_type': type, 'btle.advertising_header.randomized_tx': !!tx, 'radiotap.dbm_antsignal': dbm, 'btle.channel': ch };
+  var tree = [node('Frame ' + num + ': ' + b.length + ' bytes', 0, b.length), node('Seudocabecera del sniffer: canal ' + ch + ', ' + dbm + ' dBm (CRC ya comprobado)', 0, 10), node('Bluetooth Low Energy Link Layer', p, b.length - p, [node('Access Address: 0x' + aa.match(/../g).reverse().join('') + ' (anuncios)', p, 4), node('Cabecera: tipo ' + BLE_T[type] + ' (' + type + ') · TxAdd=' + tx + ' (' + (tx ? 'dirección aleatoria' : 'dirección pública') + ') · longitud ' + ln, p + 4, 2)])];
+  var src = '', dst = 'Broadcast', info = BLE_T[type] || 'PDU ' + type, det = [], name = null, dev = null;
+  if (type === 0 || type === 2 || type === 6 || type === 4) {
+    dev = addr(pl); src = dev; f['btle.advertising_address'] = dev; det.push(node('Dirección del anunciante: ' + dev + ' (' + (tx ? 'aleatoria' : 'pública') + ')', pl, 6));
+    var q = pl + 6, endp = pl + ln;
+    while (q < endp) { var l = b[q], t = b[q + 1]; if (!l) break; if (t === 9 || t === 8) { name = ascii(b, q + 2, l - 1); f['btcommon.eir_ad.entry.device_name'] = name; det.push(node('Nombre: ' + name, q, l + 1)); } else if (t === 1) det.push(node('Banderas: 0x' + h2(b[q + 2]), q, l + 1)); else if (t === 0xff) { f['btcommon.eir_ad.entry.company_id'] = u16(b, q + 2); det.push(node('Datos de fabricante: empresa 0x' + u16(b, q + 2).toString(16) + (u16(b, q + 2) === 0xffff ? ' (valor de pruebas)' : ''), q, l + 1)); } else det.push(node('AD tipo 0x' + h2(t), q, l + 1)); q += l + 1; }
+    info += ' · ' + dev + (name ? ' · ' + name : '');
+  } else if (type === 3) { var sa = addr(pl), aa2 = addr(pl + 6); src = sa; dst = aa2; f['btle.scanning_address'] = sa; f['btle.advertising_address'] = aa2; det.push(node('Dirección del escáner: ' + sa, pl, 6), node('Dirección del anunciante: ' + aa2, pl + 6, 6)); info += ' · ' + sa + ' → ' + aa2; }
+  else if (type === 5) {
+    var ia = addr(pl), an = addr(pl + 6), iv = u16(b, pl + 12 + 4 + 3 + 1 + 2); src = ia; dst = an; f['btle.initiator_address'] = ia; f['btle.advertising_address'] = an; f['btle.connect'] = true;
+    det.push(node('Dirección del iniciador: ' + ia, pl, 6), node('Dirección del anunciante: ' + an, pl + 6, 6), node('Datos de conexión: intervalo ' + (iv * 1.25) + ' ms', pl + 12, 22)); info += ' · ' + ia + ' → ' + an + ' · sin cifrado hasta que se empareje';
+  }
+  tree[2].c = tree[2].c.concat([node('Datos del PDU', pl, ln, det)]);
+  tree.push(node('CRC: 0x' + hexs(b, pl + ln, 3), pl + ln, 3));
+  return { num: num, t: tms, src: src, dst: dst, proto: 'LE LL', info: info, f: f, tree: tree, bytes: b, k: type === 5 ? 'k-eapol' : '', kind: type, dev: dev, name: name, tx: tx, len: b.length, dbm: dbm };
+}
+
+/* ============ filtros de visualizacion ============ */
+function lex(s) {
+  var t = [], i = 0, m;
+  while (i < s.length) {
+    var c = s[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (c === '"') { var j = s.indexOf('"', i + 1); if (j < 0) throw new Error('Comillas sin cerrar'); t.push({ k: 's', v: s.slice(i + 1, j) }); i = j + 1; continue; }
+    m = /^(&&|\|\||==|!=|<=|>=|<|>|\(|\)|\{|\}|!|,)/.exec(s.slice(i));
+    if (m) { t.push({ k: 'o', v: m[1] }); i += m[1].length; continue; }
+    m = /^([0-9a-fA-F]{2}(?::[0-9a-fA-F]{2}){5})(?![0-9a-zA-Z:])/.exec(s.slice(i));
+    if (m) { t.push({ k: 's', v: m[1].toLowerCase() }); i += m[1].length; continue; }
+    m = /^(0x[0-9a-fA-F]+|-?\d+(?:\.\d+)?)(?![\w.])/.exec(s.slice(i));
+    if (m) { t.push({ k: 'n', v: m[1].slice(0, 2) === '0x' ? parseInt(m[1], 16) : parseFloat(m[1]) }); i += m[1].length; continue; }
+    m = /^[A-Za-z_][A-Za-z0-9_.]*/.exec(s.slice(i));
+    if (m) { var w = m[0], lw = w.toLowerCase(); t.push(lw === 'and' ? { k: 'o', v: '&&' } : lw === 'or' ? { k: 'o', v: '||' } : lw === 'not' ? { k: 'o', v: '!' } : lw === 'contains' || lw === 'in' || lw === 'matches' ? { k: 'o', v: lw } : lw === 'true' ? { k: 'n', v: true } : lw === 'false' ? { k: 'n', v: false } : { k: 'f', v: w }); i += w.length; continue; }
+    throw new Error('Carácter inesperado «' + c + '»');
+  }
+  return t;
+}
+function parseFilter(src, known) {
+  var T = lex(src), p = 0;
+  function peek() { return T[p]; }
+  function next() { return T[p++]; }
+  function or() { var l = and(); while (peek() && peek().k === 'o' && peek().v === '||') { next(); var r = and(); l = (function (a, b) { return function (f) { return a(f) || b(f); }; })(l, r); } return l; }
+  function and() { var l = not(); while (peek() && peek().k === 'o' && peek().v === '&&') { next(); var r = not(); l = (function (a, b) { return function (f) { return a(f) && b(f); }; })(l, r); } return l; }
+  function not() { if (peek() && peek().k === 'o' && peek().v === '!') { next(); var x = not(); return function (f) { return !x(f); }; } return prim(); }
+  function val() { var t = next(); if (!t || (t.k !== 's' && t.k !== 'n')) throw new Error('Se esperaba un valor tras el operador'); return t.v; }
+  function prim() {
+    var t = next();
+    if (!t) throw new Error('Expresión incompleta');
+    if (t.k === 'o' && t.v === '(') { var e = or(); var c = next(); if (!c || c.v !== ')') throw new Error('Falta cerrar el paréntesis'); return e; }
+    if (t.k !== 'f') throw new Error('Se esperaba un campo, no «' + (t.v === undefined ? '' : t.v) + '»');
+    var name = t.v;
+    if (known && known.indexOf(name) < 0) throw new Error('Campo desconocido «' + name + '»');
+    var n = peek();
+    if (n && n.k === 'o' && /^(==|!=|<|>|<=|>=|contains|matches)$/.test(n.v)) {
+      var op = next().v, v = val();
+      return function (f) {
+        var x = f[name]; if (x === undefined) return false;
+        var xs = Array.isArray(x) ? x : [x];
+        return xs.some(function (y) {
+          var yv = typeof y === 'string' ? y : y, vv = v;
+          if (op === '==') return yv === vv || (typeof yv === 'boolean' && (vv === yv)) || String(yv) === String(vv);
+          if (op === '!=') return !(yv === vv || String(yv) === String(vv));
+          if (op === 'contains') return String(yv).indexOf(String(vv)) >= 0;
+          if (op === 'matches') { try { return new RegExp(String(vv), 'i').test(String(yv)); } catch (e) { return false; } }
+          var a = +yv, b = +vv; return op === '<' ? a < b : op === '>' ? a > b : op === '<=' ? a <= b : a >= b;
+        });
+      };
+    }
+    if (n && n.k === 'o' && n.v === 'in') {
+      next(); var br = next(); if (!br || br.v !== '{') throw new Error('Se esperaba «{» tras «in»');
+      var vals = []; while (peek() && !(peek().k === 'o' && peek().v === '}')) { if (peek().k === 'o' && peek().v === ',') { next(); continue; } vals.push(val()); }
+      if (!next()) throw new Error('Falta cerrar «}»');
+      return function (f) { var x = f[name]; if (x === undefined) return false; return vals.some(function (v) { return String(x) === String(v); }); };
+    }
+    return function (f) { var x = f[name]; return x !== undefined && x !== false && x !== null; };
+  }
+  if (!T.length) return function () { return true; };
+  var fn = or();
+  if (p < T.length) throw new Error('Sobra «' + T[p].v + '» al final de la expresión');
+  return fn;
+}
+
+/* ============ analisis ============ */
+function analizar(cap) {
+  var P = cap.paquetes.map(function (x, i) { return cap.tipo === 'ble' ? dissBle(x.b, i + 1, x.t) : dissWifi(x.b, i + 1, x.t); });
+  cap.P = P;
+  var aps = {}, cli = {}, exp = [];
+  P.forEach(function (p) {
+    var f = p.f;
+    if (cap.tipo === 'wifi') {
+      if (f['wlan.fc.type_subtype'] === 8 || f['wlan.fc.type_subtype'] === 5) {
+        var a = aps[p.bssid] || (aps[p.bssid] = { bssid: p.bssid, ssid: f['wlan.ssid'], chan: f['wlan.ds.current_channel'], sec: f['wlan.rsn'] ? (AKM[f['wlan.rsn.akms.type']] || '?') : 'Abierta', pmf: f['wlan.rsn.capabilities.mfpr'] ? 'obligatorio' : f['wlan.rsn.capabilities.mfpc'] ? 'disponible' : 'no', beacons: 0, dbm: [], first: p.num });
+        if (f['wlan.fc.type_subtype'] === 8) a.beacons++; a.dbm.push(p.dbm);
+      }
+      var c = f['wlan.sa'];
+      if (c && !aps[c] && f['wlan.fc.type'] !== 0 || (f['wlan.fc.type_subtype'] === 4 || f['wlan.fc.type_subtype'] === 0 || f['wlan.fc.type_subtype'] === 11)) {
+        if (c && !aps[c]) { var cl = cli[c] || (cli[c] = { mac: c, aleat: !!(parseInt(c.slice(0, 2), 16) & 2), pk: 0, probes: {} }); cl.pk++; if (f['wlan.fc.type_subtype'] === 4 && f['wlan.ssid']) cl.probes[f['wlan.ssid']] = 1; }
+      }
+    }
+  });
+  cap.aps = Object.keys(aps).map(function (k) { var a = aps[k]; a.dbmAvg = Math.round(a.dbm.reduce(function (s, x) { return s + x; }, 0) / a.dbm.length); return a; });
+  cap.cli = Object.keys(cli).map(function (k) { return cli[k]; });
+  function E(sev, tit, det, pk) { exp.push({ sev: sev, tit: tit, det: det, pk: pk || [] }); }
+  if (cap.tipo === 'wifi') {
+    var de = P.filter(function (p) { return p.f['wlan.fc.type_subtype'] === 12; });
+    if (de.length >= 10) E('alerta', 'Ráfaga de desautenticación (' + de.length + ' tramas)', 'Muchas tramas de desautenticación en poco tiempo, con la dirección del punto de acceso como origen y el mismo código de motivo (' + de[0].f['wlan.fixed.reason_code'] + '). Es el patrón de un ataque de disponibilidad o de un intento de forzar una reconexión. Con PMF obligatorio estas tramas serían ignoradas.', de.map(function (p) { return p.num; }));
+    var bySsid = {}; cap.aps.forEach(function (a) { (bySsid[a.ssid] = bySsid[a.ssid] || []).push(a); });
+    Object.keys(bySsid).forEach(function (s) {
+      var L = bySsid[s]; if (L.length < 2) return;
+      var abierta = L.filter(function (a) { return a.sec === 'Abierta'; }), prot = L.filter(function (a) { return a.sec !== 'Abierta'; });
+      if (abierta.length && prot.length) E('alerta', 'Posible punto de acceso falso: «' + s + '» aparece dos veces', 'El BSSID ' + abierta[0].bssid + ' anuncia el mismo nombre que ' + prot[0].bssid + ' pero <b>sin cifrado</b> y en otro canal (' + abierta[0].chan + ' frente a ' + prot[0].chan + '). Su señal media es ' + abierta[0].dbmAvg + ' dBm frente a ' + prot[0].dbmAvg + ' dBm: un punto de acceso cercano a la víctima (Evil Twin) se ve más fuerte.', P.filter(function (p) { return p.bssid === abierta[0].bssid && p.f['wlan.fc.type_subtype'] === 8; }).map(function (p) { return p.num; }).slice(0, 12));
+    });
+    var pm = P.filter(function (p) { return p.f['wlan.rsn.ie.pmkid'] && p.f['eapol']; });
+    if (pm.length) E('nota', 'PMKID expuesto en el mensaje 1 del handshake', 'El primer mensaje EAPOL del punto de acceso incluye un PMKID. Es esperable en WPA2-Personal con itinerancia rápida; significa que quien capture ese paquete ya tiene un valor derivado de la contraseña, por lo que la <b>fortaleza de la frase de paso</b> es la defensa (módulo 5).', pm.map(function (p) { return p.num; }));
+    cap.aps.filter(function (a) { return a.sec === 'PSK' && a.pmf === 'no'; }).forEach(function (a) { E('aviso', 'Sin PMF en «' + a.ssid + '»', 'La red usa WPA2-PSK sin Protected Management Frames: las tramas de desautenticación no están autenticadas y cualquiera puede suplantarlas.', []); });
+    var sond = []; cap.cli.forEach(function (c) { Object.keys(c.probes).forEach(function (s) { if (!/^NEXO/.test(s)) sond.push([c.mac, s]); }); });
+    if (sond.length) E('aviso', 'Sondeos dirigidos a redes ajenas (' + sond.length + ')', 'Equipos preguntan por nombres de redes que no son de la empresa (' + sond.map(function (x) { return esc(x[1]); }).join(', ') + '). Revelan <b>dónde ha estado el dispositivo</b>: una fuga de privacidad. Los móviles modernos lo evitan con sondeos comodín.', P.filter(function (p) { return p.f['wlan.fc.type_subtype'] === 4 && p.f['wlan.ssid'] && !/^NEXO/.test(p.f['wlan.ssid']); }).map(function (p) { return p.num; }));
+    var ale = cap.cli.filter(function (c) { return c.aleat; });
+    if (ale.length) E('nota', 'Equipos con dirección MAC aleatoria (' + ale.length + ')', 'Las direcciones con el bit «administrada localmente» activo (segundo dígito 2, 6, A o E) cambian por red o por sesión: dificultan el seguimiento pero también el inventario por MAC.', []);
+    var cl = P.filter(function (p) { return p.f['wlan.cleartext']; });
+    if (cl.length) E('alerta', 'Tráfico IP en claro en la red del punto de acceso falso (' + cl.length + ' paquetes)', 'Tras asociarse a la red abierta, el cliente envía tráfico sin cifrado a nivel Wi-Fi: cualquiera con el punto de acceso falso puede leerlo y modificarlo. Sin TLS por encima, los datos quedan expuestos.', cl.map(function (p) { return p.num; }));
+  } else {
+    var ale2 = {}, fij = {};
+    P.forEach(function (p) { if (p.dev && (p.kind === 0 || p.kind === 2 || p.kind === 6)) { (p.tx ? ale2 : fij)[p.dev] = (p.tx ? ale2 : fij)[p.dev] || { n: 0, name: p.name }; (p.tx ? ale2 : fij)[p.dev].n++; } });
+    cap.ble = { fijas: Object.keys(fij).map(function (k) { return { dev: k, name: fij[k].name, n: fij[k].n }; }), aleat: Object.keys(ale2) };
+    var sr = P.filter(function (p) { return p.kind === 3; }), co = P.filter(function (p) { return p.kind === 5; });
+    E('nota', cap.ble.fijas.length + ' dispositivos con dirección fija', 'Anunciarse con la misma dirección pública todo el tiempo permite seguir al dispositivo (una baliza, una impresora) desde cualquier punto del edificio.', []);
+    E('nota', cap.ble.aleat.length + ' direcciones aleatorias distintas', 'Un dispositivo que rota su dirección (privacidad BLE) aparece como varios equipos distintos en la captura.', []);
+    if (sr.length) E('aviso', 'Consulta SCAN_REQ', 'Un escáner pregunta a la impresora por datos adicionales; la respuesta (SCAN_RSP) revela el nombre y un servicio sin ninguna autenticación.', sr.map(function (p) { return p.num; }));
+    if (co.length) E('aviso', 'Conexión (CONNECT_IND) con emparejamiento «Just Works»', 'La conexión se establece sin cifrado hasta que haya emparejamiento y el método Just Works no autentica a la otra parte: es vulnerable a intermediarios activos.', co.map(function (p) { return p.num; }));
+  }
+  cap.exp = exp;
+  var fields = {}; P.forEach(function (p) { Object.keys(p.f).forEach(function (k) { fields[k] = 1; }); });
+  cap.campos = Object.keys(fields);
+  return cap;
+}
+
+/* ============ retos ============ */
+function b64(s) { return btoa(s); }
+function unb64(s) { return atob(s); }
+function setOf(P, fn) { return P.filter(fn).map(function (p) { return p.num; }).join(','); }
+function retos(cap) {
+  var P = cap.P, R = [];
+  function r(id, t, kind, ans, pista, expl, opts) { R.push({ id: cap.id + '-' + id, t: t, kind: kind, ans: ans, pistas: pista, expl: expl, opts: opts }); }
+  if (cap.id === 'descubrimiento') {
+    r('a', '¿Cuántas redes distintas (BSSID) anuncian balizas en esta captura?', 'num', cap.aps.length, ['Mira la pestaña Estadísticas.', 'Cuenta los BSSID con balizas, no los SSID.', 'Filtra por wlan.fc.type_subtype == 8.'], 'Tres puntos de acceso de Nexo, cada uno con su BSSID.');
+    r('b', '¿En qué canal emite NEXO-OFICINA?', 'num', (cap.aps.filter(function (a) { return a.ssid === 'NEXO-OFICINA'; })[0] || {}).chan, ['Abre una baliza de NEXO-OFICINA.', 'Busca el elemento «Canal DS» o el campo del radiotap.', 'wlan.ssid == "NEXO-OFICINA"'], 'Está en la banda de 5 GHz (canal 36), a diferencia de las otras dos.');
+    r('c', '¿Qué red usa WPA3 (autenticación SAE)? Escribe su SSID.', 'text', 'NEXO-OFICINA', ['Mira el elemento RSN de cada baliza.', 'AKM = SAE (WPA3).', 'wlan.rsn.akms.type == 8'], 'Solo NEXO-OFICINA usa SAE y además exige PMF.');
+    r('d', '¿A cuántas redes ajenas a Nexo (distintas SSID) están sondeando los equipos?', 'num', (function () { var s = {}; P.forEach(function (p) { if (p.f['wlan.fc.type_subtype'] === 4 && p.f['wlan.ssid'] && !/^NEXO/.test(p.f['wlan.ssid'])) s[p.f['wlan.ssid']] = 1; }); return Object.keys(s).length; })(), ['Los sondeos son tramas Probe Request.', 'Ignora los comodín (SSID vacío) y los de NEXO.', 'wlan.fc.type_subtype == 4 && wlan.ssid != ""'], 'Los sondeos dirigidos revelan los sitios por los que ha pasado el dispositivo (casa, hotel, aeropuerto).');
+    r('e', 'Escribe un filtro que muestre solo los sondeos dirigidos (Probe Request con SSID no vacío).', 'filtro', setOf(P, function (p) { return p.f['wlan.fc.type_subtype'] === 4 && p.f['wlan.ssid']; }), ['El subtipo de Probe Request es 4.', 'El SSID vacío es el sondeo comodín.', 'wlan.fc.type_subtype == 4 && wlan.ssid != ""'], 'Un filtro correcto devuelve exactamente esos paquetes.');
+    r('f', '¿Cuántos equipos distintos usan una dirección MAC aleatoria en esta captura?', 'num', cap.cli.filter(function (c) { return c.aleat; }).length, ['Mira la pestaña Estadísticas, columna «Dirección».', 'Segundo dígito 2, 6, A o E.', 'Hay un móvil y una tableta.'], 'La aleatorización protege la privacidad pero complica el inventario por MAC.');
+  } else if (cap.id === 'handshake') {
+    r('a', '¿Qué número de mensaje EAPOL lleva el PMKID?', 'num', 1, ['Filtra con eapol.', 'Abre cada mensaje y busca «PMKID».', 'wlan.rsn.ie.pmkid'], 'El mensaje 1 del punto de acceso lo incluye en los datos de clave.');
+    r('b', '¿Cuántos mensajes tiene el handshake de 4 vías en esta captura?', 'num', P.filter(function (p) { return p.f['eapol']; }).length, ['Filtra con eapol.', 'Cuenta los paquetes.', 'Debería haber 4.'], 'Cuatro mensajes: dos del punto de acceso y dos del cliente.');
+    r('c', '¿Qué suite de cifrado de datos usa NEXO-PROD?', 'select', 'CCMP', ['Mira el elemento RSN de la baliza.', 'Suite pareada.', 'Es AES.'], 'CCMP (AES). TKIP está obsoleto.', ['CCMP', 'TKIP', 'WEP', 'Ninguno']);
+    r('d', '¿Aparece la contraseña de la red en alguna parte de la captura?', 'select', 'No', ['Mira qué viaja en el handshake: nonces, MIC, PMKID.', 'La contraseña no se transmite nunca.', 'Lo que viaja permite verificar un intento, no leerla.'], 'No viaja la contraseña, pero sí valores derivados que permiten a un atacante probar candidatas fuera de línea: por eso importa que sea larga.', ['Sí, en el mensaje 1', 'Sí, en el mensaje 3', 'No']);
+    r('e', 'Escribe un filtro que muestre solo los mensajes EAPOL.', 'filtro', setOf(P, function (p) { return p.f['eapol']; }), ['Basta el nombre del protocolo.', 'eapol', 'También sirve wlan_rsna_eapol.keydes.msgnr']);
+    r('f', '¿Está NEXO-PROD protegida con PMF (802.11w)?', 'select', 'No', ['Mira las capacidades del elemento RSN.', 'MFPC y MFPR.', 'wlan.rsn.capabilities.mfpc'], 'Sin PMF, las tramas de gestión (desautenticación) no están protegidas.', ['Sí, obligatorio', 'Sí, opcional', 'No']);
+  } else if (cap.id === 'ataque') {
+    r('a', '¿Cuántas tramas de desautenticación hay en la captura?', 'num', P.filter(function (p) { return p.f['wlan.fc.type_subtype'] === 12; }).length, ['wlan.fc.type_subtype == 12', 'Cuenta los resultados.', 'Incluye las dirigidas y las de difusión.'], 'Una ráfaga así es la firma de un ataque de desautenticación.');
+    r('b', '¿Qué código de motivo (reason code) llevan?', 'num', 7, ['Abre una trama de desautenticación.', 'Parámetros fijos, «Código de motivo».', 'wlan.fixed.reason_code'], 'El 7 («Class 3 frame received from nonassociated STA») es el motivo que más usan las herramientas de ataque.');
+    r('c', '¿Cuál es el BSSID del punto de acceso falso?', 'text', '02:bb:00:00:00:99', ['Busca dos BSSID con el mismo SSID.', 'El falso no tiene RSN (sin cifrado).', 'Pestaña Estadísticas.'], 'Mismo nombre, distinto BSSID, canal distinto y sin cifrado.');
+    r('d', 'Comparado con el NEXO-PROD legítimo, ¿cómo se ve la señal del falso?', 'select', 'Más fuerte', ['Compara los dBm medios en Estadísticas.', 'Cuanto menos negativo, más fuerte.', 'Quien está más cerca se ve más fuerte.'], 'Un punto de acceso falso cerca de la víctima gana por potencia.', ['Más fuerte', 'Más débil', 'Igual']);
+    r('e', '¿Qué seguridad anuncia el punto de acceso falso?', 'select', 'Ninguna (abierta)', ['Mira su baliza.', 'No tiene elemento RSN.', 'wlan.bssid == 02:bb:00:00:00:99 && wlan.rsn'], 'Una red abierta con el nombre de la corporativa: el cliente se conecta sin cifrado.', ['WPA2-PSK', 'WPA3', 'Ninguna (abierta)']);
+    r('f', 'Escribe un filtro que muestre solo el tráfico IP en claro (UDP).', 'filtro', setOf(P, function (p) { return p.f['udp']; }), ['Basta el nombre del protocolo.', 'udp', 'También ip.src'], 'Es el tráfico del cliente ya asociado al punto de acceso falso.');
+  } else {
+    r('a', '¿Cuántos dispositivos distintos se anuncian con dirección pública fija?', 'num', cap.ble.fijas.length, ['Mira el bit TxAdd de cada anuncio.', 'btle.advertising_header.randomized_tx == false', 'Impresora, lector y baliza.'], 'Direcciones fijas permiten seguir al dispositivo.');
+    r('b', '¿Cuántas direcciones aleatorias distintas aparecen?', 'num', cap.ble.aleat.length, ['btle.advertising_header.randomized_tx == true', 'Cuenta las direcciones distintas.', 'Hay tres.'], 'Puede ser un único dispositivo que rota su dirección.');
+    r('c', '¿Cómo se llama el dispositivo al que se conecta el móvil?', 'text', 'IMP-NEXO-02', ['Busca el CONNECT_IND.', 'El anunciante es el destino.', 'Su nombre aparece en sus ADV_IND.'], 'La impresora acepta la conexión.');
+    r('d', '¿Qué tipo de PDU inicia la conexión?', 'select', 'CONNECT_IND', ['Filtra por btle.connect.', 'Es el único PDU que crea la conexión.', 'Tipo 5.'], 'Tras CONNECT_IND, el tráfico pasa al canal de datos.', ['ADV_IND', 'SCAN_REQ', 'CONNECT_IND', 'SCAN_RSP']);
+    r('e', 'Escribe un filtro que muestre solo las consultas SCAN_REQ.', 'filtro', setOf(P, function (p) { return p.kind === 3; }), ['El tipo de PDU de SCAN_REQ es 3.', 'btle.advertising_header.pdu_type == 3', 'Solo hay una.'], 'La respuesta (SCAN_RSP) revela el nombre y un servicio.');
+  }
+  return R;
+}
+var FLAGS = {descubrimiento: 'R1dGe2xvX3F1ZV92ZV9jdWFscXVpZXJhX2VuX2VsX2FpcmV9', handshake: 'R1dGe2VsX2hhbmRzaGFrZV9ub19sbGV2YV9sYV9jb250cmFzZW5hX3Blcm9fc2lfcGlzdGFzfQ==', ataque: 'R1dGe21pc21vX25vbWJyZV9kaXN0aW50YV9kaXJlY2Npb259', ble: 'R1dGe2VsX2FudW5jaW9fYmxlX2VzX3B1YmxpY299'};
+
+/* ============ interfaz ============ */
+var S = { sem: 20261201, data: null, cap: null, vista: 'inicio', sub: 'paq', sel: 0, prog: {}, filtro: '', hl: null };
+function guardar() { try { localStorage.setItem('gwf_lab_v1', JSON.stringify(S.prog)); } catch (e) {} }
+function cargar() { try { S.prog = JSON.parse(localStorage.getItem('gwf_lab_v1') || '{}') || {}; } catch (e) { S.prog = {}; } }
+function gen() { S.data = G.generar(S.sem); S.data.capturas.forEach(function (c) { analizar(c); c.retos = retos(c); }); S.cap = S.data.capturas[0]; S.sel = 0; S.filtro = ''; }
+function norm(s) { return String(s).trim().toLowerCase().replace(/\s+/g, ' '); }
+
+function vistaInicio() {
+  var tot = 0, ok = 0; S.data.capturas.forEach(function (c) { c.retos.forEach(function (r) { tot++; if (S.prog[r.id]) ok++; }); });
+  return '<h1>GhostWiFi Lab</h1><p>Laboratorio de análisis de capturas <b>inalámbricas sintéticas</b>: Wi-Fi 802.11 y Bluetooth LE. Aprende a leer balizas, sondeos, el handshake de WPA2, ráfagas de desautenticación y puntos de acceso falsos sobre una red ficticia, <b>Nexo Textil</b>. Todo ocurre en tu navegador; no hay captura en vivo ni se envía nada.</p>' +
+    '<div class="card"><b>Tu progreso</b><div class="xp" role="progressbar"><i style="width:' + Math.round(ok * 100 / tot) + '%"></i></div><p class="msg">' + ok + ' de ' + tot + ' retos resueltos</p></div>' +
+    '<div class="grid">' + S.data.capturas.map(function (c) { var n = c.retos.length, d = c.retos.filter(function (r) { return S.prog[r.id]; }).length; return '<div class="card"><span class="tag">' + (c.tipo === 'ble' ? 'Bluetooth LE' : 'Wi-Fi 802.11') + '</span><span class="tag">' + c.P.length + ' paquetes</span><h3 style="margin:.4em 0">' + esc(c.titulo) + '</h3><p class="msg">' + esc(c.desc) + '</p><p><button class="pri" data-go="' + c.id + '">Abrir captura</button> <span class="msg">' + d + '/' + n + ' retos</span></p></div>'; }).join('') + '</div>' +
+    '<div class="warnbox"><b>Uso responsable.</b> Las capturas son ficticias y están generadas por el propio laboratorio; no contienen claves reales ni permiten recuperar ninguna contraseña. Capturar o atacar redes ajenas sin autorización es ilegal: practica solo con tu propio equipo y tus propias redes.</div>';
+}
+function vistaCaptura() {
+  var c = S.cap, chips = S.data.capturas.map(function (x) { return '<button class="' + (x === c ? 'on' : '') + '" data-cap="' + x.id + '">' + esc(x.titulo.split(':')[0].split(' (')[0]) + '</button>'; }).join('');
+  return '<div class="chips">' + chips + '</div><p class="msg"><b>' + esc(c.titulo) + '</b> — ' + esc(c.desc) + '</p>' +
+    '<div class="bar"><button data-sub="paq" class="' + (S.sub === 'paq' ? 'on' : '') + '">Paquetes</button><button data-sub="exp" class="' + (S.sub === 'exp' ? 'on' : '') + '">Información experta (' + c.exp.length + ')</button><button data-sub="est" class="' + (S.sub === 'est' ? 'on' : '') + '">Estadísticas</button><button id="exp-pcap">⬇ Exportar .pcap</button></div>' +
+    (S.sub === 'paq' ? vistaPaquetes() : S.sub === 'exp' ? vistaExperta() : vistaEstad());
+}
+function filtrar() {
+  var c = S.cap, fn = null, err = '';
+  try { fn = parseFilter(S.filtro, c.campos.concat(['wlan.fcs.status', 'btle.connect'])); } catch (e) { err = e.message; }
+  return { fn: fn, err: err, P: fn ? c.P.filter(function (p) { return fn(p.f); }) : c.P };
+}
+function vistaPaquetes() {
+  return '<div class="bar"><input id="flt" type="text" spellcheck="false" autocomplete="off" placeholder="Filtro de visualización, p. ej. wlan.fc.type_subtype == 8 && wlan.ssid == &quot;NEXO-PROD&quot;" value="' + esc(S.filtro) + '"><span id="fmsg" class="msg"></span></div>' +
+    '<div class="plist"><table class="p"><thead><tr><th>Nº</th><th>Tiempo</th><th>Origen</th><th>Destino</th><th>Protocolo</th><th>Info</th></tr></thead><tbody id="pbody"></tbody></table></div>' +
+    '<div class="det" style="margin-top:10px"><div><b>Detalle del paquete</b><div class="tree" id="tree"><span class="msg">Selecciona un paquete.</span></div></div><div><b>Bytes</b><div class="hex" id="hex"></div></div></div>';
+}
+function pintaLista() {
+  var r = filtrar(), flt = $('#flt'), msg = $('#fmsg');
+  if (flt) { flt.className = S.filtro ? (r.err ? 'err' : 'ok') : ''; }
+  if (msg) { msg.className = 'msg' + (r.err ? ' err' : ''); msg.textContent = r.err ? r.err : (S.filtro ? r.P.length + ' de ' + S.cap.P.length + ' paquetes' : S.cap.P.length + ' paquetes'); }
+  var tb = $('#pbody'); if (!tb) return;
+  tb.innerHTML = r.P.map(function (p) { return '<tr data-n="' + p.num + '" class="' + (p.k || '') + (p.f['wlan.bssid'] === '02:bb:00:00:00:99' ? ' k-falso' : '') + (p.num === S.sel ? ' sel' : '') + '"><td>' + p.num + '</td><td>' + p.f['frame.time_relative'].toFixed(4) + '</td><td>' + esc(p.src) + '</td><td>' + esc(p.dst) + '</td><td>' + esc(p.proto) + '</td><td>' + esc(p.info) + '</td></tr>'; }).join('');
+}
+function renderNodes(list, id) {
+  return '<ul>' + list.map(function (n, i) { var k = id + '_' + i; return '<li>' + (n.c ? '<details open><summary class="n" data-o="' + n.o + '" data-l="' + n.l + '">' + esc(n.t) + '</summary>' + renderNodes(n.c, k) + '</details>' : '<span class="n" data-o="' + n.o + '" data-l="' + n.l + '">' + esc(n.t) + '</span>') + '</li>'; }).join('') + '</ul>';
+}
+function pintaDetalle() {
+  var p = S.cap.P[S.sel - 1], t = $('#tree'), h = $('#hex'); if (!t) return;
+  if (!p) { t.innerHTML = '<span class="msg">Selecciona un paquete.</span>'; h.textContent = ''; return; }
+  t.innerHTML = renderNodes(p.tree, 'n'); pintaHex(p, null);
+}
+function pintaHex(p, sel) {
+  var b = p.bytes, out = '', i, j;
+  for (i = 0; i < b.length; i += 16) {
+    var hx = '', as = '';
+    for (j = 0; j < 16; j++) {
+      var k = i + j;
+      if (k < b.length) { var inSel = sel && k >= sel[0] && k < sel[0] + sel[1], c = b[k], ch = c >= 32 && c < 127 ? String.fromCharCode(c) : '.'; hx += (inSel ? '<b>' + h2(c) + '</b>' : h2(c)) + ' '; as += inSel ? '<b>' + esc(ch) + '</b>' : esc(ch); } else hx += '   ';
+      if (j === 7) hx += ' ';
+    }
+    out += ('0000' + i.toString(16)).slice(-4) + '  ' + hx + ' ' + as + '\n';
+  }
+  $('#hex').innerHTML = out;
+}
+function vistaExperta() {
+  var c = S.cap; if (!c.exp.length) return '<p>No hay observaciones.</p>';
+  return '<table class="s"><thead><tr><th>Gravedad</th><th>Observación</th><th>Paquetes</th></tr></thead><tbody>' + c.exp.map(function (e) { return '<tr><td class="sev-' + e.sev + '"><b>' + e.sev.toUpperCase() + '</b></td><td><b>' + esc(e.tit) + '</b><br>' + e.det + '</td><td>' + (e.pk.length ? e.pk.slice(0, 12).join(', ') + (e.pk.length > 12 ? '…' : '') : '—') + '</td></tr>'; }).join('') + '</tbody></table>';
+}
+function vistaEstad() {
+  var c = S.cap;
+  if (c.tipo === 'ble') return '<h2>Dispositivos</h2><table class="s"><thead><tr><th>Dirección</th><th>Tipo</th><th>Nombre</th><th>Anuncios</th></tr></thead><tbody>' + c.ble.fijas.map(function (d) { return '<tr><td class="mono">' + d.dev + '</td><td>pública (fija)</td><td>' + esc(d.name || '—') + '</td><td>' + d.n + '</td></tr>'; }).join('') + c.ble.aleat.map(function (d) { return '<tr><td class="mono">' + d + '</td><td>aleatoria</td><td>—</td><td>1+</td></tr>'; }).join('') + '</tbody></table>';
+  return '<h2>Puntos de acceso (BSSID)</h2><table class="s"><thead><tr><th>BSSID</th><th>SSID</th><th>Canal</th><th>Seguridad</th><th>PMF</th><th>Balizas</th><th>Señal media</th></tr></thead><tbody>' + c.aps.map(function (a) { return '<tr><td class="mono">' + a.bssid + '</td><td>' + esc(a.ssid) + '</td><td>' + a.chan + '</td><td>' + esc(a.sec) + '</td><td>' + a.pmf + '</td><td>' + a.beacons + '</td><td>' + a.dbmAvg + ' dBm</td></tr>'; }).join('') + '</tbody></table>' +
+    '<h2>Clientes</h2><table class="s"><thead><tr><th>Dirección</th><th>Tipo</th><th>Paquetes</th><th>Sondea a</th></tr></thead><tbody>' + c.cli.map(function (x) { return '<tr><td class="mono">' + x.mac + '</td><td>' + (x.aleat ? 'aleatoria' : 'fija') + '</td><td>' + x.pk + '</td><td>' + (Object.keys(x.probes).map(esc).join(', ') || '—') + '</td></tr>'; }).join('') + '</tbody></table>';
+}
+function vistaRetos() {
+  return '<h1>Retos</h1><p class="msg">Cada captura tiene sus retos, con hasta 3 pistas. Al resolverlos todos se desbloquea la bandera de la captura.</p>' + S.data.capturas.map(function (c) {
+    var all = c.retos.every(function (r) { return S.prog[r.id]; });
+    return '<h2>' + esc(c.titulo) + '</h2>' + c.retos.map(function (r, i) {
+      var ok = S.prog[r.id], inp = r.kind === 'select' ? '<select data-in="' + r.id + '"><option value="">— elige —</option>' + r.opts.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>' : '<input type="text" data-in="' + r.id + '" placeholder="' + (r.kind === 'filtro' ? 'filtro de visualización' : 'respuesta') + '" spellcheck="false" autocomplete="off">';
+      return '<div class="reto ' + (ok ? 'ok' : '') + '" id="r-' + r.id + '"><b>' + (i + 1) + '. ' + esc(r.t) + '</b><br>' + (ok ? '<span style="color:var(--ok)">✔ Resuelto.</span> ' + esc(r.expl) : inp + ' <button data-ch="' + r.id + '">Comprobar</button> <button data-pista="' + r.id + '">Pista</button><div class="pista" id="p-' + r.id + '"></div><div class="msg" id="m-' + r.id + '"></div>') + '</div>';
+    }).join('') + (all ? '<div class="bandera"><b>Bandera de la captura:</b> <code>' + esc(unb64(FLAGS[c.id])) + '</code></div>' : '');
+  }).join('');
+}
+function vistaChuleta() {
+  return '<h1>Chuleta</h1><div class="grid"><div class="card"><h3>Filtros de visualización</h3><p><code>wlan.fc.type_subtype == 8</code> balizas<br><code>wlan.fc.type_subtype == 4</code> sondeos<br><code>wlan.fc.type_subtype == 12</code> desautenticación<br><code>wlan.ssid == "NEXO-PROD"</code><br><code>wlan.bssid == 02:a0:00:00:00:10</code><br><code>eapol</code> · <code>wlan.rsn.ie.pmkid</code><br><code>radiotap.dbm_antsignal &gt; -50</code><br><code>wlan.fixed.reason_code == 7</code><br><code>udp</code> · <code>llc</code><br>Operadores: <code>&amp;&amp; || ! ( )</code> y <code>and or not</code>; <code>in {…}</code>, <code>contains</code>.</p></div>' +
+    '<div class="card"><h3>Tipos de trama 802.11</h3><p><code>0</code> Association Request · <code>1</code> Association Response<br><code>4</code> Probe Request · <code>5</code> Probe Response<br><code>8</code> Beacon · <code>10</code> Disassociation<br><code>11</code> Authentication · <code>12</code> Deauthentication<br>Datos QoS: <code>0x28</code></p></div>' +
+    '<div class="card"><h3>Handshake WPA2 (EAPOL)</h3><p>Mensaje 1: AP → cliente (ANonce, a veces PMKID)<br>Mensaje 2: cliente → AP (SNonce + MIC)<br>Mensaje 3: AP → cliente (clave de grupo cifrada)<br>Mensaje 4: confirmación</p></div>' +
+    '<div class="card"><h3>BLE: tipos de PDU de anuncio</h3><p><code>0</code> ADV_IND · <code>2</code> ADV_NONCONN_IND<br><code>3</code> SCAN_REQ · <code>4</code> SCAN_RSP<br><code>5</code> CONNECT_IND</p></div></div>';
+}
+function vistaAcerca() {
+  return '<h1>Acerca de</h1><div class="card"><p><b>GhostWiFi Lab</b> es el laboratorio del curso GhostWiFi de Ghost Academy. Las capturas son <b>sintéticas</b>: las genera el propio laboratorio de forma determinista (semilla ' + S.sem + '), con redes, equipos y direcciones inventados. Son formalmente válidas (se contrastan con el disector real de Wireshark) y se pueden exportar a <code>.pcap</code> para repetir los retos allí.</p>' +
+    '<p><b>Lo que no hace:</b> no captura aire, no analiza redes reales, no contiene claves ni permite recuperar ninguna contraseña (los códigos de integridad, los PMKID y los datos cifrados son aleatorios) y no incluye ninguna función ofensiva.</p>' +
+    '<p>Licencia MIT. Úsalo con fines educativos y solo sobre tus propias redes y equipos.</p><p>Semilla: <input id="sem" type="text" value="' + S.sem + '" style="width:9em"> <button id="regen">Regenerar capturas</button> <span class="msg">(cambia los detalles; los retos se recalculan)</span></p></div>';
+}
+function render() {
+  var m = $('#vista'), v = S.vista;
+  m.innerHTML = v === 'inicio' ? vistaInicio() : v === 'capturas' ? vistaCaptura() : v === 'retos' ? vistaRetos() : v === 'chuleta' ? vistaChuleta() : vistaAcerca();
+  document.querySelectorAll('nav.tabs button').forEach(function (b) { b.className = b.getAttribute('data-v') === v ? 'on' : ''; });
+  if (v === 'capturas' && S.sub === 'paq') { pintaLista(); pintaDetalle(); }
+}
+function bind() {
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-v],[data-go],[data-cap],[data-sub],tr[data-n],[data-ch],[data-pista],#exp-pcap,#regen,.tree .n'); if (!t) return;
+    if (t.hasAttribute('data-v')) { S.vista = t.getAttribute('data-v'); render(); }
+    else if (t.hasAttribute('data-go')) { S.cap = S.data.capturas.filter(function (c) { return c.id === t.getAttribute('data-go'); })[0]; S.vista = 'capturas'; S.sub = 'paq'; S.sel = 0; S.filtro = ''; render(); }
+    else if (t.hasAttribute('data-cap')) { S.cap = S.data.capturas.filter(function (c) { return c.id === t.getAttribute('data-cap'); })[0]; S.sel = 0; S.filtro = ''; render(); }
+    else if (t.hasAttribute('data-sub')) { S.sub = t.getAttribute('data-sub'); render(); }
+    else if (t.tagName === 'TR' && t.hasAttribute('data-n')) { S.sel = +t.getAttribute('data-n'); document.querySelectorAll('#pbody tr').forEach(function (r) { r.classList.toggle('sel', r === t); }); pintaDetalle(); }
+    else if (t.hasAttribute('data-ch')) comprobar(t.getAttribute('data-ch'));
+    else if (t.hasAttribute('data-pista')) pista(t.getAttribute('data-pista'));
+    else if (t.id === 'exp-pcap') exportar();
+    else if (t.id === 'regen') { var v = parseInt($('#sem').value, 10); if (v > 0) { S.sem = v; gen(); render(); } }
+    else if (t.classList.contains('n')) { document.querySelectorAll('.tree .n.sel').forEach(function (x) { x.classList.remove('sel'); }); t.classList.add('sel'); pintaHex(S.cap.P[S.sel - 1], [+t.getAttribute('data-o'), +t.getAttribute('data-l')]); }
+  });
+  document.addEventListener('input', function (e) { if (e.target.id === 'flt') { S.filtro = e.target.value; pintaLista(); } });
+  document.addEventListener('keydown', function (e) { if (e.target.matches && e.target.matches('.reto input') && e.key === 'Enter') comprobar(e.target.getAttribute('data-in')); });
+  $('#tema').onclick = function () { var r = document.documentElement, c = r.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme:light)').matches ? 'light' : 'dark'), n = c === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', n); try { localStorage.setItem('gwf_tema', n); } catch (x) {} };
+}
+function buscaReto(id) { var r = null; S.data.capturas.forEach(function (c) { c.retos.forEach(function (x) { if (x.id === id) r = { r: x, c: c }; }); }); return r; }
+var nPistas = {};
+function pista(id) { var o = buscaReto(id); if (!o) return; var n = nPistas[id] || 0; if (n >= o.r.pistas.length) return; $('#p-' + id).innerHTML += '💡 ' + esc(o.r.pistas[n]) + '<br>'; nPistas[id] = n + 1; }
+function comprobar(id) {
+  var o = buscaReto(id), r = o.r, el = document.querySelector('[data-in="' + id + '"]'), v = el.value, ok = false, m = $('#m-' + id);
+  if (!String(v).trim()) { m.textContent = 'Escribe una respuesta.'; return; }
+  if (r.kind === 'num') ok = String(parseFloat(String(v).replace(',', '.'))) === String(r.ans);
+  else if (r.kind === 'filtro') { try { var fn = parseFilter(v, o.c.campos.concat(['wlan.fcs.status', 'btle.connect'])); ok = o.c.P.filter(function (p) { return fn(p.f); }).map(function (p) { return p.num; }).join(',') === r.ans; if (!ok) { m.textContent = 'El filtro es válido, pero no muestra exactamente los paquetes pedidos.'; return; } } catch (e) { m.textContent = 'Filtro no válido: ' + e.message; return; } }
+  else ok = norm(v) === norm(r.ans);
+  if (ok) { S.prog[id] = 1; guardar(); render(); } else m.textContent = 'No es correcto. Prueba otra vez o pide una pista.';
+}
+function exportar() { var c = S.cap, bytes = G.toPcap(c), blob = new Blob([bytes], { type: 'application/vnd.tcpdump.pcap' }), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ghostwifi_' + c.id + '.pcap'; document.body.appendChild(a); a.click(); a.remove(); }
+
+function init() {
+  try { var t = localStorage.getItem('gwf_tema'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  cargar(); gen(); bind(); render();
+  window.__gwf = { S: S, parseFilter: parseFilter, analizar: analizar, FLAGS: FLAGS, render: render, comprobar: comprobar, buscaReto: buscaReto };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body></html>
